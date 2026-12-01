@@ -70,6 +70,37 @@
         return 'fa-solid ' + (icons[ext] || 'fa-file');
     }
 
+    /**
+     * Schild mit der Dateiart fuer Dokumente, Archive und Audio -- Text statt
+     * nur Symbol, damit es sofort lesbar ist und nicht an der Farbe haengt.
+     * Bilder und Videos bekommen keins (die Vorschau zeigt, was sie sind).
+     * Leerer String, wenn es nichts zu kennzeichnen gibt.
+     */
+    function typeBadgeHtml(filename) {
+        if (isImage(filename) || isVideo(filename)) {
+            return '';
+        }
+        var ext = getFilenameExtension(filename);
+        if (!ext || ext.length > 5) {
+            return '';
+        }
+        var groups = {
+            pdf: 'pdf',
+            doc: 'text', docx: 'text', odt: 'text', rtf: 'text', txt: 'text', pages: 'text',
+            xls: 'table', xlsx: 'table', ods: 'table', csv: 'table',
+            ppt: 'slides', pptx: 'slides', odp: 'slides', key: 'slides',
+            zip: 'archive', rar: 'archive', gz: 'archive', '7z': 'archive', tar: 'archive',
+            mp3: 'audio', wav: 'audio', ogg: 'audio', flac: 'audio', m4a: 'audio', aac: 'audio'
+        };
+        return '<span class="mp-type-badge mp-type-' + (groups[ext] || 'other') + '">' + escAttr(ext.toUpperCase()) + '</span>';
+    }
+
+    /** Dateiart fuer die Listenansicht: Schild oder Endung, Mime-Typ als Tooltip */
+    function typeLabelHtml(filename, filetype) {
+        var ext = getFilenameExtension(filename);
+        return '<span title="' + escAttr(filetype || '') + '">' + (typeBadgeHtml(filename) || escAttr(ext ? ext.toUpperCase() : (filetype || ''))) + '</span>';
+    }
+
     function escAttr(s) {
         return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     }
@@ -320,6 +351,8 @@
     Core.helpers.isImage = isImage;
     Core.helpers.isVideo = isVideo;
     Core.helpers.fileIcon = fileIcon;
+    Core.helpers.typeBadgeHtml = typeBadgeHtml;
+    Core.helpers.typeLabelHtml = typeLabelHtml;
     Core.helpers.escAttr = escAttr;
     Core.helpers.buildCategoryOptionsHtml = buildCategoryOptionsHtml;
     Core.helpers.formatDate = formatDate;

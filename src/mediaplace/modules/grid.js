@@ -21,6 +21,8 @@ var formatDate = MPCore.helpers.formatDate;
 var isImage = MPCore.helpers.isImage;
 var isVideo = MPCore.helpers.isVideo;
 var fileIcon = MPCore.helpers.fileIcon;
+var typeBadgeHtml = MPCore.helpers.typeBadgeHtml;
+var typeLabelHtml = MPCore.helpers.typeLabelHtml;
 var mediaThumbSrc = MPCore.helpers.mediaThumbSrc;
 
 // Festes Grid-Querformat (previewHtml()); die Media-Wall nutzt stattdessen
@@ -159,12 +161,14 @@ export function previewHtml(file, ratioOverride) {
         var pdfSrc = mediaThumbSrc(file.filename, pdfThumbType, file, mediaForceCacheTokens, lastLoadedFiles, mediaBaseUrl);
         var pdfRatio = (undefined !== ratioOverride) ? ratioOverride : GRID_TILE_RATIO;
         var pdfStyle = pdfRatio ? ' style="aspect-ratio:' + pdfRatio + '"' : '';
-        return '<img class="mp-pdf-thumb-img" data-fallback-icon="' + escAttr(fileIcon(file.filename)) + '" src="' + escAttr(pdfSrc)
-            + '" alt="' + escAttr(file.title || file.filename) + '" loading="lazy"' + pdfStyle + '>';
+        // Wie ein Blatt Papier auf grauem Grund: die Seite ganz, mit Schatten --
+        // sonst sieht die erste Seite in der Kachel aus wie ein Bild.
+        return '<div class="mp-doc-page"' + pdfStyle + '><img class="mp-pdf-thumb-img" data-fallback-icon="' + escAttr(fileIcon(file.filename)) + '" src="' + escAttr(pdfSrc)
+            + '" alt="' + escAttr(file.title || file.filename) + '" loading="lazy"></div>' + typeBadgeHtml(file.filename);
     }
     var iconRatio = (undefined !== ratioOverride) ? ratioOverride : GRID_TILE_RATIO;
     var iconStyle = iconRatio ? ' style="aspect-ratio:' + iconRatio + '"' : '';
-    return '<div class="mp-icon"' + iconStyle + '><i class="' + fileIcon(file.filename) + '"></i></div>';
+    return '<div class="mp-icon"' + iconStyle + '><i class="' + fileIcon(file.filename) + '"></i></div>' + typeBadgeHtml(file.filename);
 }
 
 function initVideoThumbObserver(container) {
@@ -367,7 +371,7 @@ export function renderFilesList(files) {
         var listLabel = f.title ? escAttr(f.title) : escAttr(f.filename);
         var listTooltip = f.title ? escAttr(f.filename) : '';
         html += '<td class="mp-list-cell-name"' + (listTooltip ? ' title="' + listTooltip + '"' : '') + '><div class="mp-list-name-wrap"><span>' + listLabel + '</span>' + renderFileTagDots(f) + '</div></td>';
-        html += '<td class="mp-list-cell-type">' + escAttr(f.filetype || '') + '</td>';
+        html += '<td class="mp-list-cell-type">' + typeLabelHtml(f.filename, f.filetype) + '</td>';
         html += '<td class="mp-list-cell-size">' + formatBytes(f.filesize) + '</td>';
         html += '<td class="mp-list-cell-date">' + formatDate(f.createdate) + '</td>';
         if (showQuickSelect) {

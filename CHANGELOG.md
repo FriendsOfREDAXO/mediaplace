@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 3.5.0 – 2026-12-01
+
+### Neu
+- **Dateien auf einen Blick erkennen**: Dokumente, Archive und Audio tragen in Kacheln, Media-Wall und Liste ein Schild mit ihrer Endung (PDF, DOCX, XLSX, ZIP …) – als Text, farbig unterstützt. Bilder und Videos bleiben ohne.
+- **PDF wie ein Blatt Papier**: Die erste Seite erscheint ganz, auf grauem Grund und mit Schatten, statt wie ein Bild.
+
+### Geändert
+- Die Liste zeigt in der Spalte „Typ“ die Endung statt des MIME-Typs (dieser steht im Tooltip).
+
 ## Version 3.4.0 – 2026-12-01
 
 ### Neu
