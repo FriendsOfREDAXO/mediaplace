@@ -52,6 +52,34 @@ class AiAltTextWriter
         self::writeClassicField($media, $textByClangId);
     }
 
+    /** Bild als dekorativ kennzeichnen (kein ALT-Text nötig) – eigenes Feld oder med_alt_decorative. */
+    public static function writeDecorative(\rex_media $media, bool $decorative): void
+    {
+        $ownField = AltTextStatus::resolveOwnAltField();
+        if ($ownField instanceof MetainfoField) {
+            $data = MetainfoJsonStorage::loadFromMedia($media);
+            $value = MetainfoJsonStorage::getFieldValue($data, $ownField->getKey());
+            $value = is_array($value) ? $value : [];
+            $value['decorative'] = $decorative;
+            MetainfoJsonStorage::setFieldValue($data, $ownField->getKey(), $value);
+            MetainfoJsonStorage::saveToMedia($media, $data);
+
+            return;
+        }
+        if (!AltTextStatus::hasClassicDecorativeField()) {
+            return;
+        }
+        $filename = $media->getFileName();
+        $sql = \rex_sql::factory();
+        $sql->setTable(\rex::getTable('media'));
+        $sql->setWhere(['filename' => $filename]);
+        $sql->setValue(AltTextStatus::CLASSIC_DECORATIVE_FIELD, $decorative ? '|1|' : '');
+        $sql->addGlobalUpdateFields();
+        $sql->update();
+        \rex_media_cache::delete($filename);
+        \rex_extension::registerPoint(new \rex_extension_point('MEDIA_UPDATED', '', ['filename' => $filename, 'id' => $media->getId()]));
+    }
+
     /**
      * @param array<string, string> $textByClangId
      */
@@ -96,11 +124,16 @@ class AiAltTextWriter
             $value = array_replace($existing, $textByClangId);
         }
 
-        $entries = [];
-        foreach ($value as $clangId => $text) {
-            $entries[] = ['clang_id' => (int) $clangId, 'value' => (string) $text];
+        if (\rex_addon::get('metainfo_lang_fields')->isAvailable()) {
+            $entries = [];
+            foreach ($value as $clangId => $text) {
+                $entries[] = ['clang_id' => (int) $clangId, 'value' => (string) $text];
+            }
+            $json = json_encode($entries, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        } else {
+            // ohne metainfo_lang_fields ist med_alt ein einfaches Textfeld
+            $json = (string) reset($value);
         }
-        $json = json_encode($entries, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         // rex_media_service::updateMedia() ist HIER die falsche Wahl: die
         // Funktion kennt nur title/category_id/Datei-Upload-Spalten fest

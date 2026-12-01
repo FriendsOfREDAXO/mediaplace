@@ -25,7 +25,17 @@ $filename = $info['filename'];
     // Lightbox zeigt die Original-Datei in Upload-Qualitaet, nicht die kleine
     // rex_media_medium-Vorschau -- dafuer will man vergroessern.
     $lightboxSrc = DetailPanelFormatter::mediaFileUrl($filename, $info['updatedate'], $info['filesize']);
+    // Andere AddOns können die Vorschau samt Knöpfen ersetzen (z. B. durch eine eigene Bildbearbeitung). Leer = Standard.
+    $customPreview = (string) rex_extension::registerPoint(new rex_extension_point('MEDIAPLACE_DETAIL_PREVIEW', '', [
+        'filename' => $filename,
+        'info' => $info,
+    ]));
     ?>
+    <?php if ('' !== $customPreview): ?>
+    <div class="mp-detail-preview-custom">
+        <?= $customPreview ?>
+    </div>
+    <?php else: ?>
     <div class="mp-detail-preview">
         <button type="button" class="mp-lightbox-open-btn" data-lightbox-src="<?= rex_escape($lightboxSrc) ?>" data-lightbox-caption="<?= rex_escape($info['title'] !== '' ? $info['title'] : $filename) ?>" title="<?= rex_escape($this->i18n('mediaplace_open_lightbox')) ?>"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
         <?php if (!empty($info['focuspoint_available'])): ?>
@@ -36,6 +46,7 @@ $filename = $info['filename'];
         <?php endif; ?>
         <img src="<?= rex_escape($src) ?>" alt="<?= rex_escape($info['title'] !== '' ? $info['title'] : $filename) ?>">
     </div>
+    <?php endif; ?>
     <?php if (!empty($info['optimize_image_available'])): ?>
         <?php
         $target = $info['optimize_image_target'] ?? null;

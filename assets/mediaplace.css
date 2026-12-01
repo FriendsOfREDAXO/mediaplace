@@ -3296,6 +3296,11 @@ body.rex-theme-dark #mp-overlay .mp-alt-missing-nav {
     text-align: center;
 }
 
+#mp-overlay .mp-detail-preview-custom {
+    position: relative;
+    margin-bottom: 12px;
+}
+
 #mp-overlay .mp-lightbox-open-btn {
     position: absolute;
     left: 10px;
@@ -7821,4 +7826,52 @@ body.rex-theme-dark #mp-overlay .mp-alt-hint {
 #mp-overlay .mp-ie-auto {
     width: 100%;
     margin: 0 0 12px;
+}
+
+/* ALT-Texte nach dem Hochladen */
+.mp-alt-upload { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; background: #fff; color: #283542; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4); }
+.mp-alt-upload::backdrop { background: rgba(0, 0, 0, 0.6); }
+.mp-alt-upload form { display: flex; flex-direction: column; max-height: calc(100vh - 48px); margin: 0; }
+.mp-alt-upload header { padding: 18px 20px 10px; border-bottom: 1px solid #dfe3e9; }
+.mp-alt-upload h2 { margin: 0 0 4px; font-size: 18px; }
+.mp-alt-upload header p { margin: 0; }
+.mp-alt-upload-list { flex: 1 1 auto; overflow: auto; margin: 0; padding: 0 20px; list-style: none; }
+.mp-alt-upload-list li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e6e9ee; }
+.mp-alt-upload-list img { width: 130px; height: 100px; object-fit: contain; background: #f1f3f6; }
+.mp-alt-upload-name { display: block; margin-bottom: 6px; overflow-wrap: anywhere; font-size: 13px; }
+.mp-alt-upload-list li.is-done .mp-alt-upload-name::after { content: " ✓"; color: #1e7b34; }
+.mp-alt-upload-list label { display: block; margin: 0 0 2px; font-weight: 400; font-size: 13px; }
+.mp-alt-upload-list textarea { width: 100%; padding: 6px 8px; border: 1px solid #8b95a3; background: #fff; color: inherit; font: inherit; resize: vertical; }
+.mp-alt-upload-list textarea:disabled { opacity: 0.5; }
+.mp-alt-upload-list .mp-alt-upload-deco { margin-top: 6px; }
+.mp-alt-upload-error { margin: 10px 20px 0; color: #b42318; }
+.mp-alt-upload footer { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-top: 1px solid #dfe3e9; }
+.mp-alt-upload-count { flex: 1; font-size: 13px; }
+@media (max-width: 560px) { .mp-alt-upload-list li { grid-template-columns: 1fr; } }
+body.rex-theme-dark .mp-alt-upload { background: #202b35; color: #e6ebf0; }
+body.rex-theme-dark .mp-alt-upload-list textarea, body.rex-theme-dark .mp-alt-upload-list img { background: #1b232c; }
+@media (prefers-color-scheme: dark) {
+    body.rex-has-theme:not(.rex-theme-light) .mp-alt-upload { background: #202b35; color: #e6ebf0; }
+    body.rex-has-theme:not(.rex-theme-light) .mp-alt-upload-list textarea, body.rex-has-theme:not(.rex-theme-light) .mp-alt-upload-list img { background: #1b232c; }
+}
+
+/* Titel und „Metadaten bearbeiten“ im Detail-Panel als klar erkennbares Feld und Knopf */
+#mp-overlay .mp-detail-main .mp-edit-display {
+    padding: 8px 10px;
+    border: 1px solid var(--mp-input-border);
+    background: var(--mp-input-bg);
+}
+
+#mp-overlay .mp-detail-main .mp-edit-display:hover {
+    border-color: var(--mp-filter-active-border);
+}
+
+#mp-overlay .mp-detail-main .mp-metainfo-native-edit-btn {
+    margin: 10px 0;
+    border-color: var(--mp-input-text);
+    font-weight: 600;
+}
+
+#mp-overlay .mp-detail-main .mp-alt-missing-hint {
+    margin: 0 0 10px;
 }
