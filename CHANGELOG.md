@@ -1,5 +1,16 @@
 # Changelog
 
+## Version 3.4.0 – 2026-12-01
+
+### Neu
+- **Sammlungen in Galerien**: `MediaCollection` liefert Sammlungen für Formulare (`choices()`), ihre Dateien (`files($id, $sort, $types)`) und sortiert Medien (`sort()`, `sortChoices()`) nach Datum oder Titel – ohne Titel zählt der Dateiname, in natürlicher Reihenfolge. Gespeichert wird die Id.
+
+### Geändert
+- **Umbenennen** eines Tags oder einer Sammlung behält den Datensatz (Id, Farbe, KI-Freigabe). Beim Zusammenlegen zweier Sammlungen führen Verweise auf die alte zur neuen.
+
+### Behoben
+- Änderte man beim Umbenennen nur Groß-/Kleinschreibung, ging der Tag bzw. die Sammlung aus dem Katalog verloren.
+
 ## Version 3.3.0 – 2026-12-01
 
 ### Neu
