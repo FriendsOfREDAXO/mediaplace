@@ -44,6 +44,15 @@ $field = $form->addCheckboxField('enable_alt_missing_filter');
 $field->addOption(rex_i18n::rawMsg('mediaplace_settings_feature_alt_missing_filter_label'), 1);
 $field->setNotice(rex_i18n::msg('mediaplace_settings_feature_alt_missing_filter_hint'));
 
+$field = $form->addSelectField('alt_after_upload');
+$field->setLabel(rex_i18n::msg('mediaplace_settings_alt_after_upload_label'));
+$select = $field->getSelect();
+$select->addOption(rex_i18n::rawMsg('mediaplace_settings_alt_after_upload_off'), 'off');
+$select->addOption(rex_i18n::rawMsg('mediaplace_settings_alt_after_upload_ask'), 'ask');
+$select->addOption(rex_i18n::rawMsg('mediaplace_settings_alt_after_upload_required'), 'required');
+$field->setAttribute('class', 'form-control');
+$field->setNotice(rex_i18n::msg('mediaplace_settings_alt_after_upload_hint'));
+
 $field = $form->addCheckboxField('disable_tagging');
 $field->addOption(rex_i18n::rawMsg('mediaplace_settings_feature_tagging_label'), 1);
 $field->setNotice(rex_i18n::msg('mediaplace_settings_feature_tagging_hint'));

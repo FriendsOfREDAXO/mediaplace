@@ -1,5 +1,16 @@
 # Changelog
 
+## Version 3.3.0 – 2026-12-01
+
+### Neu
+- **ALT-Texte nach dem Hochladen** (Einstellungen, Standard: aus): MediaPlace fragt nach dem Upload die ALT-Texte der neuen Bilder ab – „abfragen (überspringbar)“ oder „Pflicht“. Gespeichert wird ins eigene ALT-Feld (auch mehrsprachig), sonst in `med_alt`. Bilder lassen sich als dekorativ kennzeichnen, wenn das Dekorativ-Feld vorhanden ist. Bei „Pflicht“ prüft auch der Server.
+- **Extension Point `MEDIAPLACE_DETAIL_PREVIEW`**: Andere AddOns können die Bildvorschau im Detail-Panel samt Knöpfen ersetzen (z. B. durch eine eigene Bildbearbeitung). Ohne Rückgabe bleibt alles wie bisher.
+- **Ereignis `media:changed`**: `document.dispatchEvent(new CustomEvent('media:changed', { detail: { filename } }))` lädt die Vorschaubilder dieser Datei im Overlay neu.
+- **Upload-Anbieter** können `onDone` optional die Dateinamen übergeben, dann greift die ALT-Text-Abfrage auch dort.
+
+### Behoben
+- **KI-ALT-Texte schrieben JSON in `med_alt`**, auch wenn `metainfo_lang_fields` nicht installiert ist und das Feld ein einfaches Textfeld ist. Dann wird jetzt nur der Text gespeichert.
+
 ## Version 3.2.1 – 2026-11-18
 
 ### Behoben

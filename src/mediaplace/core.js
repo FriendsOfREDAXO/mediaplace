@@ -174,6 +174,7 @@ import {
     doFolderUpload,
     mediaErrorMessage,
 } from './modules/upload.js';
+import { askAltTexts } from './modules/upload_alt.js';
 import { initAiAlt, openBulkPanel } from './modules/ai_alt.js';
 import { initAiTags } from './modules/ai_tags.js';
 import {
@@ -4616,7 +4617,10 @@ import {
             handler({
                 files: fileList,
                 catId: currentCat,
-                onDone: function () { loadFiles(currentCat, true); }
+                // optional: Dateinamen der hochgeladenen Dateien -> ALT-Text-Abfrage wie beim eingebauten Upload
+                onDone: function (filenames) {
+                    askAltTexts(Array.isArray(filenames) ? filenames : []).then(function () { loadFiles(currentCat, true); });
+                }
             });
         } catch (err) {
             console.error('MP upload provider "' + activeUploadProviderId + '" failed:', err);
@@ -4646,6 +4650,20 @@ import {
     }
 
     // ---- Public API ----
+    // Allgemeines Signal anderer AddOns: Bild geaendert -> Vorschaubilder im Overlay neu laden.
+    // document.dispatchEvent(new CustomEvent('media:changed', { detail: { filename: 'bild.jpg' } }))
+    document.addEventListener('media:changed', function (e) {
+        var changed = e.detail && e.detail.filename;
+        if (!changed) return;
+        var token = Date.now();
+        mediaForceCacheTokens[changed] = token;
+        document.querySelectorAll('#mp-overlay img').forEach(function (img) {
+            var src = img.getAttribute('src') || '';
+            if (src.indexOf('mpv=') === -1 || src.indexOf(encodeURIComponent(changed)) === -1) return;
+            img.setAttribute('src', src.replace(/([?&])mpv=[^&]*/, '$1mpv=' + token));
+        });
+    });
+
     window.MP = {
         open: open,
         close: close,

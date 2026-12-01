@@ -639,3 +639,16 @@ mediaplace_more_actions = Weitere Aktionen
 mediaplace_replace_file_from_device = Datei ersetzen – vom Gerät
 mediaplace_replace_file_from_cloud = Datei ersetzen – aus der Cloud
 mediaplace_replace_file_short = Datei ersetzen
+
+mediaplace_alt_upload_title = ALT-Texte ergänzen
+mediaplace_alt_upload_hint = Bitte beschreiben Sie kurz, was auf den hochgeladenen Bildern zu sehen ist.
+mediaplace_alt_upload_hint_required = Bitte beschreiben Sie kurz, was auf den hochgeladenen Bildern zu sehen ist. Die Angabe ist Pflicht.
+mediaplace_alt_upload_label = ALT-Text
+mediaplace_alt_upload_later = Später
+mediaplace_alt_upload_count = {done} von {total} erledigt
+mediaplace_alt_upload_incomplete = Bitte für jedes Bild einen ALT-Text eintragen oder es als dekorativ kennzeichnen.
+mediaplace_settings_alt_after_upload_label = ALT-Texte nach dem Hochladen
+mediaplace_settings_alt_after_upload_off = nicht abfragen
+mediaplace_settings_alt_after_upload_ask = abfragen (überspringbar)
+mediaplace_settings_alt_after_upload_required = Pflicht
+mediaplace_settings_alt_after_upload_hint = Fragt nach dem Hochladen in MediaPlace die ALT-Texte der neuen Bilder ab – im eigenen ALT-Feld, sonst im Metainfo-Feld med_alt.

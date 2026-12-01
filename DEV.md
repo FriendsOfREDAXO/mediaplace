@@ -120,6 +120,7 @@ statt Fähigkeiten hart zu verdrahten. Vier Kategorien:
 
 | Erweiterungspunkt | Definiert in | Zweck |
 |---|---|---|
+| `MEDIAPLACE_DETAIL_PREVIEW` | `fragments/mediaplace/detail_preview.php` | Bildvorschau im Detail-Panel ersetzen. Subject: HTML (leer = Standard), Parameter `filename`, `info` |
 | `MEDIAPLACE_WIDGET_TYPES` | `lib/MetainfoWidget.php` (`getRegisteredTypes()`) | Eigenen Feldtyp fürs Detail-Panel registrieren (Widget-Typ-Dropdown, Speicherlogik, Rendering) |
 | `MEDIAPLACE_STORAGE_PROVIDERS` | `lib/StorageProviderRegistry.php` (`getAllProviders()`) | Eigene Cloud-/externe Quelle als zusätzlichen Sidebar-Baum einklinken (Browsen + Import) |
 | `MEDIAPLACE_UPLOAD_PROVIDERS` | `lib/UploadProviderRegistry.php` (`getAllProviders()`) | Eigenen Upload-Dialog als Ersatz für den eingebauten Upload-Button/Drag&Drop anbieten (nur EIN Provider gleichzeitig aktiv, siehe Einstellung "Upload-Anbieter") |

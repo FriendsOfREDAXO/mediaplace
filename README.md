@@ -108,6 +108,12 @@ Links von außen (andere Websites, Suchmaschinen, verschickte PDFs) auf den alte
 
 Für Entwickler: Extension Point `MEDIAPLACE_RENAME_TABLES` (Tabellenliste anpassen, je Eintrag `t`, `pk`, `cols`) und `MEDIAPLACE_MEDIA_RENAMED` (nach Abschluss, Parameter `old_filename`, `new_filename`, `replaced`).
 
+### ALT-Texte nach dem Hochladen
+
+Unter **MediaPlace → Einstellungen → „ALT-Texte nach dem Hochladen“** lässt sich einstellen, ob nach dem Upload die ALT-Texte der neuen Bilder abgefragt werden: nicht abfragen (Standard), abfragen (überspringbar) oder Pflicht. Gespeichert wird ins eigene ALT-Feld, sonst ins Metainfo-Feld `med_alt`. Für „dekorativ“ braucht `med_alt` das Dekorativ-Feld (siehe unten).
+
+Die Abfrage gilt für Uploads in MediaPlace. Wer das Browserfenster schließt, umgeht sie; das Bild erscheint dann unter „Medien ohne ALT-Text“.
+
 ### Bilder beim Upload verkleinern
 
 Unter **MediaPlace → Einstellungen → Upload** lässt sich „Bilder beim Upload verkleinern“ aktivieren (standardmäßig aus), mit maximaler Breite/Höhe in Pixeln. Zu große Bilder werden im Browser per Canvas herunterskaliert, bevor sie hochgeladen werden – Seitenverhältnis bleibt erhalten, kleinere Bilder werden nie vergrößert, und das Dateiformat bleibt unverändert. GIFs (könnten animiert sein) und SVGs (kein Rasterbild) werden dabei nie angefasst.

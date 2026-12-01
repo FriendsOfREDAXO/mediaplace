@@ -639,3 +639,16 @@ mediaplace_more_actions = More actions
 mediaplace_replace_file_from_device = Replace file – from device
 mediaplace_replace_file_from_cloud = Replace file – from cloud storage
 mediaplace_replace_file_short = Replace file
+
+mediaplace_alt_upload_title = Add ALT texts
+mediaplace_alt_upload_hint = Please describe briefly what the uploaded images show.
+mediaplace_alt_upload_hint_required = Please describe briefly what the uploaded images show. This is required.
+mediaplace_alt_upload_label = ALT text
+mediaplace_alt_upload_later = Later
+mediaplace_alt_upload_count = {done} of {total} done
+mediaplace_alt_upload_incomplete = Please enter an ALT text for every image or mark it as decorative.
+mediaplace_settings_alt_after_upload_label = ALT texts after upload
+mediaplace_settings_alt_after_upload_off = do not ask
+mediaplace_settings_alt_after_upload_ask = ask (can be skipped)
+mediaplace_settings_alt_after_upload_required = required
+mediaplace_settings_alt_after_upload_hint = After uploading in MediaPlace, asks for the ALT texts of the new images – in the own ALT field, otherwise in the meta field med_alt.
