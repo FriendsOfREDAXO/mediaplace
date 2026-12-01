@@ -59,6 +59,7 @@ $altTextMissing = (bool) $this->getVar('alt_text_missing');
     ]); ?>
 
     <div class="mp-edit-section">
+        <div class="mp-detail-main">
         <?php $this->subfragment('mediaplace/detail_field_title.php', [
             'title' => $info['title'],
         ]); ?>
@@ -73,6 +74,8 @@ $altTextMissing = (bool) $this->getVar('alt_text_missing');
                 <p class="mp-alt-missing-hint"><i class="fa-solid fa-triangle-exclamation"></i> <?= rex_escape($this->i18n('mediaplace_alt_text_missing')) ?></p>
             <?php endif; ?>
         <?php endif; ?>
+
+        </div>
 
         <?php if (!empty($fields)): ?>
             <?php /* Bewusst per CSS statt if/endif ausgeblendet (nicht $featureOwnMetadata
@@ -106,6 +109,14 @@ $altTextMissing = (bool) $this->getVar('alt_text_missing');
             ]); ?>
         <?php endif; ?>
     </div>
+
+    <?php
+    // Weitere Werkzeuge anderer AddOns zur Datei, unter Titel und Metadaten (leer = nichts)
+    echo rex_extension::registerPoint(new rex_extension_point('MEDIAPLACE_DETAIL_TOOLS', '', [
+        'filename' => $info['filename'],
+        'info' => $info,
+    ]));
+    ?>
 
     <?php $this->subfragment('mediaplace/detail_info_table.php', [
         'info' => $info,

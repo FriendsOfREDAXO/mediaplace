@@ -7854,3 +7854,27 @@ body.rex-theme-dark .mp-alt-upload-list textarea, body.rex-theme-dark .mp-alt-up
     body.rex-has-theme:not(.rex-theme-light) .mp-alt-upload { background: #202b35; color: #e6ebf0; }
     body.rex-has-theme:not(.rex-theme-light) .mp-alt-upload-list textarea, body.rex-has-theme:not(.rex-theme-light) .mp-alt-upload-list img { background: #1b232c; }
 }
+
+/* Titel und Metadaten im Detail-Panel: das Wichtigste, deshalb hervorgehoben */
+#mp-overlay .mp-detail-main {
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid var(--mp-detail-border);
+    border-left: 4px solid var(--mp-confirm-btn-bg);
+    background: var(--mp-detail-preview-bg);
+}
+
+#mp-overlay .mp-detail-main .mp-edit-text {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#mp-overlay .mp-detail-main .mp-edit-placeholder {
+    font-weight: 400;
+}
+
+#mp-overlay .mp-detail-main .mp-metainfo-native-edit-btn {
+    margin-bottom: 0;
+    border: 2px solid var(--mp-confirm-btn-bg);
+    font-weight: 600;
+}
