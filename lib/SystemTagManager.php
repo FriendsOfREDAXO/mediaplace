@@ -524,15 +524,21 @@ class SystemTagManager
             'SELECT id FROM ' . \rex::getTable('mediaplace_tags') . ' WHERE name = :name',
             ['name' => $newName],
         );
+        $source = $sql->getArray(
+            'SELECT id FROM ' . \rex::getTable('mediaplace_tags') . ' WHERE name = :name',
+            ['name' => $oldName],
+        );
+        // Nur Gross-/Kleinschreibung geaendert: die Datenbank findet denselben Datensatz
+        $sameRow = [] !== $target && [] !== $source && (int) $target[0]['id'] === (int) $source[0]['id'];
 
-        if ([] === $target) {
-            // ai_allowed wird mitkopiert -- ein Umbenennen soll die
-            // KI-Freigabe eines Tags nicht stillschweigend zuruecksetzen.
-            $copySql = \rex_sql::factory();
-            $copySql->setQuery(
-                'INSERT INTO ' . \rex::getTable('mediaplace_tags') . ' (name, color, ai_allowed, create_user, create_date)
-                 SELECT :new_name, color, ai_allowed, :user, :now
-                 FROM ' . \rex::getTable('mediaplace_tags') . '
+        if ([] === $target || $sameRow) {
+            // Zeile behalten: Farbe, KI-Freigabe und vor allem die Id bleiben
+            // gleich -- Galerien verweisen per Id auf Sammlungen
+            // (siehe MediaCollection).
+            $renameSql = \rex_sql::factory();
+            $renameSql->setQuery(
+                'UPDATE ' . \rex::getTable('mediaplace_tags') . '
+                 SET name = :new_name, update_user = :user, update_date = :now
                  WHERE name = :old_name',
                 [
                     'new_name' => $newName,
@@ -541,6 +547,14 @@ class SystemTagManager
                     'old_name' => $oldName,
                 ],
             );
+        } else {
+            // Zusammenlegen: Verweise auf die alte Sammlung fuehren zur neuen
+            if ([] !== $source && self::isCollectionTagName($oldName)) {
+                $aliases = (array) \rex_config::get('mediaplace', 'collection_aliases', []);
+                $aliases[(int) $source[0]['id']] = (int) $target[0]['id'];
+                unset($aliases[(int) $target[0]['id']]);
+                \rex_config::set('mediaplace', 'collection_aliases', $aliases);
+            }
         }
 
         $mapSql = \rex_sql::factory();
@@ -566,11 +580,13 @@ class SystemTagManager
               AND t1.id > t2.id',
         );
 
-        $deleteOld = \rex_sql::factory();
-        $deleteOld->setQuery(
-            'DELETE FROM ' . \rex::getTable('mediaplace_tags') . ' WHERE name = :old_name',
-            ['old_name' => $oldName],
-        );
+        if (!$sameRow) {
+            $deleteOld = \rex_sql::factory();
+            $deleteOld->setQuery(
+                'DELETE FROM ' . \rex::getTable('mediaplace_tags') . ' WHERE name = :old_name',
+                ['old_name' => $oldName],
+            );
+        }
 
         return (int) $mapSql->getRows();
     }

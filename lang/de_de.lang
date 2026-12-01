@@ -652,3 +652,10 @@ mediaplace_settings_alt_after_upload_off = nicht abfragen
 mediaplace_settings_alt_after_upload_ask = abfragen (überspringbar)
 mediaplace_settings_alt_after_upload_required = Pflicht
 mediaplace_settings_alt_after_upload_hint = Fragt nach dem Hochladen in MediaPlace die ALT-Texte der neuen Bilder ab – im eigenen ALT-Feld, sonst im Metainfo-Feld med_alt.
+
+mediaplace_collection_choose = Sammlung wählen …
+mediaplace_sort_none = wie ausgewählt
+mediaplace_sort_date_desc = Datum, neueste zuerst
+mediaplace_sort_date_asc = Datum, älteste zuerst
+mediaplace_sort_title_asc = Titel A–Z (ohne Titel: Dateiname)
+mediaplace_sort_title_desc = Titel Z–A (ohne Titel: Dateiname)

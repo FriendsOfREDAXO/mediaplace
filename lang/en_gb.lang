@@ -652,3 +652,10 @@ mediaplace_settings_alt_after_upload_off = do not ask
 mediaplace_settings_alt_after_upload_ask = ask (can be skipped)
 mediaplace_settings_alt_after_upload_required = required
 mediaplace_settings_alt_after_upload_hint = After uploading in MediaPlace, asks for the ALT texts of the new images – in the own ALT field, otherwise in the meta field med_alt.
+
+mediaplace_collection_choose = Choose a collection …
+mediaplace_sort_none = as selected
+mediaplace_sort_date_desc = Date, newest first
+mediaplace_sort_date_asc = Date, oldest first
+mediaplace_sort_title_asc = Title A–Z (filename if empty)
+mediaplace_sort_title_desc = Title Z–A (filename if empty)

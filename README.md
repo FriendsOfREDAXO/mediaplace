@@ -308,6 +308,26 @@ foreach ($filenames as $filename) {
 
 Weitere Methoden dort: `getCatalog()` liefert den kompletten Tag-/Sammlungs-Katalog (Name + Farbe, ungetrennt), `getTags()`/`getCollections()` filtern ihn in echte Tags bzw. Sammlungen (bei Sammlungen bereits ohne `collection:`-Präfix), `isCollectionTagName(string $name)` prüft einen einzelnen Namen. Über die API entspricht das GET `?rex-api-call=mediaplace_tags` ohne `filename`/`filenames` (Antwort-Feld `catalog`, ungefiltert wie `getCatalog()`).
 
+#### Galerien aus Sammlungen
+
+`MediaCollection` ist für Module und Elemente gedacht – ohne Rechteprüfung, denn die Ausgabe ist öffentlich:
+
+```php
+use FriendsOfRedaxo\Mediaplace\MediaCollection;
+
+// Eingabe: Id => „Name (Anzahl)“ und die Sortierungen
+$collections = MediaCollection::choices();
+$sortings = MediaCollection::sortChoices();
+
+// Ausgabe: nur vorhandene Bilder und Videos, neueste zuerst
+$files = MediaCollection::files((int) 'REX_VALUE[8]', 'date_desc');
+
+// Einzeln ausgewählte Medien sortieren (Titel, ersatzweise Dateiname)
+$files = MediaCollection::sort(explode(',', 'REX_MEDIALIST[1]'), 'title_asc');
+```
+
+Gespeichert wird die Id der Sammlung. Sie bleibt beim Umbenennen gleich.
+
 ### Eigene Feldtypen registrieren
 
 Das Detail-Panel ist über den Extension Point `MEDIAPLACE_WIDGET_TYPES` erweiterbar – andere Addons können so eigene Feldtypen anmelden, ohne dass MediaPlace sie kennen muss:
