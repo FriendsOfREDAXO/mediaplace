@@ -128,6 +128,7 @@
     --mp-card-hover-glow: rgba(47, 128, 237, 0.35);
     --mp-card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     --mp-card-icon-bg: #f3f6fb;
+    --mp-doc-bg: #ccd3dc;
     --mp-card-icon-color: #68727d;
     --mp-card-info-bg: #fff;
     --mp-card-info-border: #dfe3e9;
@@ -296,6 +297,7 @@ body.rex-theme-dark {
     --mp-card-hover-glow: rgba(47, 128, 237, 0.4);
     --mp-card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     --mp-card-icon-bg: #212836;
+    --mp-doc-bg: #3d4655;
     --mp-card-icon-color: #666;
     --mp-card-info-bg: #2d3748;
     --mp-card-info-border: #3a4557;
@@ -450,6 +452,7 @@ body.rex-theme-dark {
         --mp-card-hover-glow: rgba(47, 128, 237, 0.4);
     --mp-card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         --mp-card-icon-bg: #212836;
+        --mp-doc-bg: #3d4655;
         --mp-card-icon-color: #666;
         --mp-card-info-bg: #2d3748;
         --mp-card-info-border: #3a4557;
@@ -604,6 +607,7 @@ body.rex-theme-dark {
     --mp-card-hover-glow: rgba(47, 128, 237, 0.4);
     --mp-card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     --mp-card-icon-bg: #212836;
+    --mp-doc-bg: #3d4655;
     --mp-card-icon-color: #666;
     --mp-card-info-bg: #2d3748;
     --mp-card-info-border: #3a4557;
@@ -4899,16 +4903,76 @@ body.rex-theme-dark #mp-overlay .mp-alt-missing-nav {
     color: var(--mp-list-td-text);
 }
 
-/* PDF-Seiten (Hochformat) ganz zeigen statt Querformat-Ausschnitt */
-#mp-overlay .mp-card img.mp-pdf-thumb-img,
-#mp-overlay .mp-list-cell-preview img.mp-pdf-thumb-img,
-#mp-overlay .mp-masonry-media img.mp-pdf-thumb-img {
-    object-fit: contain !important;
-    background: var(--mp-card-icon-bg);
+/* PDF: erste Seite wie ein Blatt Papier -- ganz, auf grauem Grund, mit Schatten.
+   drop-shadow folgt der sichtbaren Seite, nicht dem Kasten des <img>. */
+#mp-overlay .mp-doc-page {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: var(--mp-doc-bg);
 }
 
-#mp-overlay .mp-card img.mp-pdf-thumb-img {
-    padding: 6px !important;
+#mp-overlay .mp-masonry-media .mp-doc-page {
+    height: 100%;
+}
+
+#mp-overlay .mp-masonry-media {
+    position: relative;
+}
+
+#mp-overlay .mp-card .mp-doc-page img.mp-pdf-thumb-img,
+#mp-overlay .mp-masonry-media .mp-doc-page img.mp-pdf-thumb-img {
+    position: absolute;
+    inset: 8px;
+    width: calc(100% - 16px) !important;
+    height: calc(100% - 16px) !important;
+    aspect-ratio: auto;
+    object-fit: contain !important;
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+#mp-overlay .mp-doc-page .mp-icon {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    background: transparent;
+}
+
+/* Schild mit der Dateiart (typeBadgeHtml()): Text, nicht nur Farbe */
+#mp-overlay .mp-type-badge {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 3px;
+    background: #4a5058;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: .03em;
+    vertical-align: middle;
+    pointer-events: none;
+}
+
+#mp-overlay .mp-type-pdf { background: #b3261e; }
+#mp-overlay .mp-type-text { background: #1f5a9e; }
+#mp-overlay .mp-type-table { background: #1b6b3a; }
+#mp-overlay .mp-type-slides { background: #a3400e; }
+#mp-overlay .mp-type-archive { background: #4a5058; }
+#mp-overlay .mp-type-audio { background: #6a3d9a; }
+
+#mp-overlay .mp-card > .mp-type-badge,
+#mp-overlay .mp-masonry-media > .mp-type-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 2;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+/* Mehrfachauswahl: Haken steht oben links */
+#mp-overlay .mp-card > .mp-card-check ~ .mp-type-badge {
+    left: 34px;
 }
 
 #mp-overlay .mp-list-cell-preview {
