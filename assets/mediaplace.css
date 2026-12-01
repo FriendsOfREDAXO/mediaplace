@@ -7855,26 +7855,23 @@ body.rex-theme-dark .mp-alt-upload-list textarea, body.rex-theme-dark .mp-alt-up
     body.rex-has-theme:not(.rex-theme-light) .mp-alt-upload-list textarea, body.rex-has-theme:not(.rex-theme-light) .mp-alt-upload-list img { background: #1b232c; }
 }
 
-/* Titel und Metadaten im Detail-Panel: das Wichtigste, deshalb hervorgehoben */
-#mp-overlay .mp-detail-main {
-    margin-bottom: 12px;
-    padding: 12px;
-    border: 1px solid var(--mp-detail-border);
-    border-left: 4px solid var(--mp-confirm-btn-bg);
-    background: var(--mp-detail-preview-bg);
+/* Titel und „Metadaten bearbeiten“ im Detail-Panel als klar erkennbares Feld und Knopf */
+#mp-overlay .mp-detail-main .mp-edit-display {
+    padding: 8px 10px;
+    border: 1px solid var(--mp-input-border);
+    background: var(--mp-input-bg);
 }
 
-#mp-overlay .mp-detail-main .mp-edit-text {
-    font-size: 15px;
-    font-weight: 600;
-}
-
-#mp-overlay .mp-detail-main .mp-edit-placeholder {
-    font-weight: 400;
+#mp-overlay .mp-detail-main .mp-edit-display:hover {
+    border-color: var(--mp-filter-active-border);
 }
 
 #mp-overlay .mp-detail-main .mp-metainfo-native-edit-btn {
-    margin-bottom: 0;
-    border: 2px solid var(--mp-confirm-btn-bg);
+    margin: 10px 0;
+    border-color: var(--mp-input-text);
     font-weight: 600;
+}
+
+#mp-overlay .mp-detail-main .mp-alt-missing-hint {
+    margin: 0 0 10px;
 }

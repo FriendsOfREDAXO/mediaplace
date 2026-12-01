@@ -10,7 +10,7 @@
 - **Upload-Anbieter** können `onDone` optional die Dateinamen übergeben, dann greift die ALT-Text-Abfrage auch dort.
 
 ### Geändert
-- **Titel und „Metadaten bearbeiten“** sind im Detail-Panel hervorgehoben.
+- **Titel und „Metadaten bearbeiten“** sind im Detail-Panel klar als Feld und Knopf erkennbar.
 
 ### Behoben
 - **KI-ALT-Texte schrieben JSON in `med_alt`**, auch wenn `metainfo_lang_fields` nicht installiert ist und das Feld ein einfaches Textfeld ist. Dann wird jetzt nur der Text gespeichert.
