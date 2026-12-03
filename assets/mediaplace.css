@@ -7966,3 +7966,7 @@ body.rex-theme-dark .mp-alt-upload-list textarea, body.rex-theme-dark .mp-alt-up
 #mp-overlay .mp-ext-badges--cat .mp-ext-badge { min-width: 0; height: auto; padding: 0; background: none; box-shadow: none; color: #b45309; font-size: 12px; }
 #mp-overlay .mp-ext-badges--cat .mp-ext-badge--info { color: #1d4ed8; }
 #mp-overlay .mp-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Einträge anderer AddOns im Kategorie-Menü (MEDIAPLACE_CATEGORY_ACTIONS) */
+#mp-overlay .mp-cat-ext-btn-warning i { color: #b45309; }
+#mp-overlay .mp-cat-ext-btn-danger { color: #b42318; }
