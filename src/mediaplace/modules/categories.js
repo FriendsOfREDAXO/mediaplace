@@ -356,6 +356,7 @@ export function openCatMenu(id, name, anchorBtn) {
                     return '<button class="mp-cat-ext-btn' + (a.tone ? ' mp-cat-ext-btn-' + escAttr(a.tone) : '') + '" data-cat-ext="' + i + '"><i class="' + escAttr(a.icon) + '"></i> ' + escAttr(a.label) + '</button>';
                 }).join('');
                 box.hidden = false;
+                placeCatMenu(portal, anchorBtn);
             });
     }
 
@@ -373,6 +374,11 @@ export function openCatMenu(id, name, anchorBtn) {
             });
     }
 
+    placeCatMenu(portal, anchorBtn);
+}
+
+// Menü am Knopf ausrichten – auch erneut, wenn nachgeladene Einträge es vergrößern
+function placeCatMenu(portal, anchorBtn) {
     var rect = anchorBtn.getBoundingClientRect();
     var menuW = portal.offsetWidth;
     var menuH = portal.offsetHeight;
