@@ -18,6 +18,15 @@ use FriendsOfRedaxo\Mediaplace\DetailPanelFormatter;
 /** @var array<string, mixed> $info */
 $info = $this->getVar('info');
 $filename = $info['filename'];
+
+// Andere AddOns können den Player für Video und Audio ersetzen (z. B. videojs). Leer = Player des Browsers.
+$customPlayer = static function (string $type) use ($filename, $info): string {
+    return (string) rex_extension::registerPoint(new rex_extension_point('MEDIAPLACE_DETAIL_PLAYER', '', [
+        'filename' => $filename,
+        'type' => $type,
+        'info' => $info,
+    ]));
+};
 ?>
 <?php if ($info['is_image']): ?>
     <?php
@@ -61,10 +70,15 @@ $filename = $info['filename'];
     <?php endif; ?>
 <?php elseif (DetailPanelFormatter::isVideoFilename($filename)): ?>
     <?php $vidSrc = DetailPanelFormatter::mediaFileUrl($filename, $info['updatedate'], $info['filesize']); ?>
-    <div class="mp-detail-preview mp-detail-preview-video">
+    <?php $player = $customPlayer('video'); ?>
+    <div class="mp-detail-preview mp-detail-preview-video<?= '' !== $player ? ' mp-detail-preview-custom-player' : '' ?>">
+        <?php if ('' !== $player): ?>
+            <?= $player ?>
+        <?php else: ?>
         <video controls preload="metadata" playsinline>
             <source src="<?= rex_escape($vidSrc) ?>" type="<?= rex_escape($info['filetype'] ?: 'video/mp4') ?>">
         </video>
+        <?php endif; ?>
     </div>
     <?php if (!empty($info['optimize_video_available'])): ?>
         <?php $optimizedStatus = $info['optimize_video_status'] ?? null; ?>
@@ -94,11 +108,16 @@ $filename = $info['filename'];
     <?php endif; ?>
 <?php elseif (DetailPanelFormatter::isAudioFilename($filename)): ?>
     <?php $audSrc = DetailPanelFormatter::mediaFileUrl($filename, $info['updatedate'], $info['filesize']); ?>
-    <div class="mp-detail-preview mp-detail-preview-audio">
+    <?php $player = $customPlayer('audio'); ?>
+    <div class="mp-detail-preview mp-detail-preview-audio<?= '' !== $player ? ' mp-detail-preview-custom-player' : '' ?>">
         <i class="<?= rex_escape(DetailPanelFormatter::fileIconClass($filename)) ?>"></i>
+        <?php if ('' !== $player): ?>
+            <?= $player ?>
+        <?php else: ?>
         <audio controls preload="metadata">
             <source src="<?= rex_escape($audSrc) ?>" type="<?= rex_escape($info['filetype'] ?: 'audio/mpeg') ?>">
         </audio>
+        <?php endif; ?>
     </div>
 <?php elseif (DetailPanelFormatter::isPdfFilename($filename)): ?>
     <?php
