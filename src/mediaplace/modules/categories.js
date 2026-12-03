@@ -321,6 +321,12 @@ export function openCatMenu(id, name, anchorBtn) {
     // gleiche id>0-Einschraenkung wie der Massenaktionen-Block (Wurzel hat
     // keine sinnvolle "eigene" Dateianzahl).
     var showCount = id > 0 && ctx.getCanBulkOperations();
+    // Einträge anderer AddOns (MEDIAPLACE_CATEGORY_ACTIONS), werden nach dem Öffnen nachgeladen
+    var rootEl = document.getElementById('mp-root');
+    var extUrl = rootEl && rootEl.dataset.categoryActionsUrl ? rootEl.dataset.categoryActionsUrl : '';
+    if (extUrl) {
+        html += '<div class="mp-cat-menu-ext" hidden></div>';
+    }
     html += '<div class="mp-cat-menu-divider"></div>' +
         '<div class="mp-cat-menu-info">' +
         '<div class="mp-cat-menu-info-row"><span class="mp-cat-menu-info-label">' + t('mediaplace_cat_info_id') + '</span>' +
@@ -336,6 +342,24 @@ export function openCatMenu(id, name, anchorBtn) {
     portal.setAttribute('data-open-for', String(id));
     anchorBtn.classList.add('mp-cat-menu-btn-active');
 
+    if (extUrl) {
+        fetch(extUrl + (extUrl.indexOf('?') === -1 ? '?' : '&') + 'category_id=' + encodeURIComponent(id), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+            .then(function (r) { return r.ok ? r.json() : { actions: [] }; })
+            .catch(function () { return { actions: [] }; })
+            .then(function (data) {
+                if (portal.getAttribute('data-open-for') !== String(id)) return;
+                var actions = (data && data.actions) || [];
+                var box = qs('.mp-cat-menu-ext', portal);
+                if (!box || !actions.length) return;
+                portal._extActions = actions;
+                box.innerHTML = '<div class="mp-cat-menu-divider"></div>' + actions.map(function (a, i) {
+                    return '<button class="mp-cat-ext-btn' + (a.tone ? ' mp-cat-ext-btn-' + escAttr(a.tone) : '') + '" data-cat-ext="' + i + '"><i class="' + escAttr(a.icon) + '"></i> ' + escAttr(a.label) + '</button>';
+                }).join('');
+                box.hidden = false;
+                placeCatMenu(portal, anchorBtn);
+            });
+    }
+
     if (showCount) {
         apiCategoryBulkAction('count', { category_id: id })
             .then(function (result) {
@@ -350,6 +374,11 @@ export function openCatMenu(id, name, anchorBtn) {
             });
     }
 
+    placeCatMenu(portal, anchorBtn);
+}
+
+// Menü am Knopf ausrichten – auch erneut, wenn nachgeladene Einträge es vergrößern
+function placeCatMenu(portal, anchorBtn) {
     var rect = anchorBtn.getBoundingClientRect();
     var menuW = portal.offsetWidth;
     var menuH = portal.offsetHeight;

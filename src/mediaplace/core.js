@@ -176,7 +176,7 @@ import {
 } from './modules/upload.js';
 import { askAltTexts } from './modules/upload_alt.js';
 import { initAiAlt, openBulkPanel } from './modules/ai_alt.js';
-import { initBadges } from './modules/badges.js';
+import { initBadges, refreshBadges } from './modules/badges.js';
 import { initAiTags } from './modules/ai_tags.js';
 import {
     initMultiselect,
@@ -2415,6 +2415,31 @@ import {
                 e.stopPropagation();
                 var parentId = parseInt(addBtn.getAttribute('data-add-parent'), 10) || 0;
                 showCategoryInput(parentId);
+                return;
+            }
+
+            // Einträge anderer AddOns im Kategorie-Menü (MEDIAPLACE_CATEGORY_ACTIONS)
+            var catExtBtn = e.target.closest('.mp-cat-ext-btn');
+            if (catExtBtn) {
+                var catPortal = document.getElementById('mp-cat-menu-portal');
+                var catExt = catPortal && catPortal._extActions ? catPortal._extActions[parseInt(catExtBtn.getAttribute('data-cat-ext'), 10)] : null;
+                if (!catExt) return;
+                closeCatMenu();
+                if (catExt.type === 'link') {
+                    window.open(catExt.url, '_blank', 'noopener');
+                    return;
+                }
+                if (catExt.confirm && !window.confirm(catExt.confirm)) return;
+                fetch(catExt.url, { method: 'POST', credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+                    .then(function (r) { return r.json(); })
+                    .then(function (res) {
+                        showToast(res && res.message ? res.message : (res && res.ok ? 'OK' : 'Fehler'), res && res.ok ? 'success' : 'error');
+                        if (res && res.ok) {
+                            refreshBadges();
+                            loadCategories();
+                        }
+                    })
+                    .catch(function () { showToast('Aktion fehlgeschlagen.', 'error'); });
                 return;
             }
 
