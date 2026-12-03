@@ -176,6 +176,7 @@ import {
 } from './modules/upload.js';
 import { askAltTexts } from './modules/upload_alt.js';
 import { initAiAlt, openBulkPanel } from './modules/ai_alt.js';
+import { initBadges } from './modules/badges.js';
 import { initAiTags } from './modules/ai_tags.js';
 import {
     initMultiselect,
@@ -233,6 +234,7 @@ import {
                                  // Hat Vorrang vor closeHrefTarget, falls beide gesetzt sind.
     var multiMode = false;     // true when opened with multiple: true
     var multiSelected = {};    // filename → true (selected files in multi mode)
+    var batchActions = [];         // [{label, icon, url, param, target}] aus MEDIAPLACE_BATCH_ACTIONS
     var collectionDragSelected = {}; // filename -> true (normal mode batch selection for drag to collection)
     var batchSelectMode = false; // true: normaler Klick auf eine Kachel/Zeile toggelt
                                   // collectionDragSelected direkt (statt Ctrl/Cmd+Klick
@@ -1205,6 +1207,14 @@ import {
         canOptimizeVideo = root.dataset.optimizeVideoAvailable === '1';
         canAccessRootCategory = !root.dataset.canAccessRootCategory || root.dataset.canAccessRootCategory === '1';
         mediaBaseUrl = root.dataset.mediaBaseUrl || '';
+        // Schilder anderer AddOns an Dateien und Kategorien (MEDIAPLACE_FILE_BADGES / MEDIAPLACE_CATEGORY_BADGES)
+        initBadges(root.dataset.badgesUrl || '');
+        // Aktionen anderer AddOns für die Mehrfachauswahl (MEDIAPLACE_BATCH_ACTIONS)
+        try {
+            batchActions = root.dataset.batchActions ? JSON.parse(root.dataset.batchActions) : [];
+        } catch (e) {
+            batchActions = [];
+        }
         var parsedProviders;
         try {
             parsedProviders = root.dataset.providers ? JSON.parse(root.dataset.providers) : [];
@@ -1457,6 +1467,9 @@ import {
                             // die Dateien komplett aus dem Medienpool entfernen,
                             // obwohl "nur aus der Sammlung nehmen" gemeint war.
                             '<button type="button" class="mp-batch-remove-from-collection-btn" style="display:none" title="' + escAttr(t('mediaplace_remove_selection_from_collection')) + '"><i class="fa-solid fa-bookmark-slash"></i> ' + t('mediaplace_remove_selection_from_collection') + '</button>' +
+                            batchActions.map(function (action, i) {
+                                return '<button type="button" class="mp-batch-ext-btn" data-batch-action="' + i + '" title="' + escAttr(action.label) + '"><i class="' + escAttr(action.icon) + '"></i> ' + escAttr(action.label) + '</button>';
+                            }).join('') +
                             '<button type="button" class="mp-batch-clear-btn" title="' + escAttr(t('mediaplace_deselect_all_action')) + '"><i class="fa-solid fa-xmark"></i> ' + t('mediaplace_deselect_all_action') + '</button>' +
                         '</div>' +
                     '</div>' +
@@ -3138,6 +3151,20 @@ import {
             var batchSelectAllBtn = e.target.closest('.mp-batch-select-all');
             if (batchSelectAllBtn) {
                 toggleCollectionDragSelectAll();
+                return;
+            }
+
+            var batchExtBtn = e.target.closest('.mp-batch-ext-btn');
+            if (batchExtBtn) {
+                var extAction = batchActions[parseInt(batchExtBtn.getAttribute('data-batch-action'), 10)];
+                var extFiles = Object.keys(collectionDragSelected);
+                if (!extAction || !extFiles.length) return;
+                var extUrl = extAction.url + (extAction.url.indexOf('?') === -1 ? '?' : '&') + encodeURIComponent(extAction.param || 'files') + '=' + encodeURIComponent(extFiles.join(','));
+                if (extAction.target === '_self') {
+                    window.location.href = extUrl;
+                } else {
+                    window.open(extUrl, '_blank', 'noopener');
+                }
                 return;
             }
 
