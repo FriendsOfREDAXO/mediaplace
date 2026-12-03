@@ -26,6 +26,8 @@ Es ist kein extra Uploader-AddOn mehr erforderlich. MediaPlace unterstützt chun
 - Responsive Compact-Mode fürs schmale Fenster, Dark Mode Toggle
 - Sieht aus wie REDAXO, weil es sich an `be_style` orientiert
 
+**Video.js** (sobald das [videojs](https://github.com/FriendsOfREDAXO/videojs)-AddOn installiert ist): Videos und Audios erscheinen im Detail-Panel im Player der Website – mit Standbild, Untertiteln und Kapiteln aus dem Medienpool.
+
 **ffmpeg-Integration** (sobald das [ffmpeg](https://github.com/FriendsOfREDAXO/ffmpeg)-Addon installiert ist)
 - Echte Video-Vorschau im Grid statt Datei-Icon – wahlweise animiert oder als (deutlich günstigeres) Einzelbild, komplett abschaltbar
 - „Video optimieren“-Button: ersetzt eine zu große Videodatei in-place durch eine kleinere, gleicher Dateiname

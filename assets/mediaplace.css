@@ -3475,6 +3475,14 @@ body.rex-theme-dark #mp-overlay .mp-alt-missing-nav {
     outline: none;
 }
 
+/* Optional: Player des AddOns videojs – er bringt Größe und Seitenverhältnis selbst mit */
+#mp-overlay .mp-detail-preview-videojs .videojs-player { width: 100%; }
+#mp-overlay .mp-detail-preview-videojs video,
+#mp-overlay .mp-detail-preview-videojs audio {
+    max-height: none !important;
+    margin: 0 !important;
+}
+
 #mp-overlay .mp-detail-preview-audio {
     padding: 30px 16px 20px;
     display: flex;

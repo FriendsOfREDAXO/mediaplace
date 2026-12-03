@@ -18,6 +18,19 @@ use FriendsOfRedaxo\Mediaplace\DetailPanelFormatter;
 /** @var array<string, mixed> $info */
 $info = $this->getVar('info');
 $filename = $info['filename'];
+
+// Optional: Ist das AddOn videojs installiert, zeigt die Vorschau Video und Audio im Player der Website (mit
+// Standbild, Untertiteln und Kapiteln aus dem Medienpool). Sonst der Player des Browsers.
+$videojsPlayer = static function (string $filename): string {
+    if (!rex_addon::get('videojs')->isAvailable() || !class_exists(\FriendsOfRedaxo\VideoJs\VideoJs::class)) {
+        return '';
+    }
+    try {
+        return \FriendsOfRedaxo\VideoJs\VideoJs::player($filename)->html();
+    } catch (\Throwable) {
+        return '';
+    }
+};
 ?>
 <?php if ($info['is_image']): ?>
     <?php
@@ -61,10 +74,15 @@ $filename = $info['filename'];
     <?php endif; ?>
 <?php elseif (DetailPanelFormatter::isVideoFilename($filename)): ?>
     <?php $vidSrc = DetailPanelFormatter::mediaFileUrl($filename, $info['updatedate'], $info['filesize']); ?>
-    <div class="mp-detail-preview mp-detail-preview-video">
+    <?php $player = $videojsPlayer($filename); ?>
+    <div class="mp-detail-preview mp-detail-preview-video<?= '' !== $player ? ' mp-detail-preview-videojs' : '' ?>">
+        <?php if ('' !== $player): ?>
+            <?= $player ?>
+        <?php else: ?>
         <video controls preload="metadata" playsinline>
             <source src="<?= rex_escape($vidSrc) ?>" type="<?= rex_escape($info['filetype'] ?: 'video/mp4') ?>">
         </video>
+        <?php endif; ?>
     </div>
     <?php if (!empty($info['optimize_video_available'])): ?>
         <?php $optimizedStatus = $info['optimize_video_status'] ?? null; ?>
@@ -94,11 +112,16 @@ $filename = $info['filename'];
     <?php endif; ?>
 <?php elseif (DetailPanelFormatter::isAudioFilename($filename)): ?>
     <?php $audSrc = DetailPanelFormatter::mediaFileUrl($filename, $info['updatedate'], $info['filesize']); ?>
-    <div class="mp-detail-preview mp-detail-preview-audio">
+    <?php $player = $videojsPlayer($filename); ?>
+    <div class="mp-detail-preview mp-detail-preview-audio<?= '' !== $player ? ' mp-detail-preview-videojs' : '' ?>">
         <i class="<?= rex_escape(DetailPanelFormatter::fileIconClass($filename)) ?>"></i>
+        <?php if ('' !== $player): ?>
+            <?= $player ?>
+        <?php else: ?>
         <audio controls preload="metadata">
             <source src="<?= rex_escape($audSrc) ?>" type="<?= rex_escape($info['filetype'] ?: 'audio/mpeg') ?>">
         </audio>
+        <?php endif; ?>
     </div>
 <?php elseif (DetailPanelFormatter::isPdfFilename($filename)): ?>
     <?php
