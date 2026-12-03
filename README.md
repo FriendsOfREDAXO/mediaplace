@@ -381,6 +381,7 @@ Andere AddOns hängen eigene Aktionen an, ohne dass MediaPlace sie kennen muss:
 | `MEDIAPLACE_DETAIL_TOOLS` | Detailfenster, unter Titel und Metadaten | HTML (Parameter `filename`, `info`) |
 | `MEDIAPLACE_FILE_BADGES` | Schilder an Karten, Listenzeilen und Media-Wall | Map Dateiname → Liste `['icon', 'label', 'tone' => 'warning' \| 'info' \| 'default']` (Parameter `filenames`) |
 | `MEDIAPLACE_CATEGORY_BADGES` | Symbol hinter dem Namen im Kategoriebaum | Map Kategorie-ID → Liste wie oben (Parameter `category_ids`) |
+| `MEDIAPLACE_CATEGORY_ACTIONS` | Dreipunkt-Menü einer Kategorie | Liste von Aktionen `['label', 'icon', 'type' => 'link' \| 'post', 'url', 'confirm', 'tone' => 'warning' \| 'danger']` (Parameter `category_id`) |
 
 Eine Batch-Aktion öffnet `url` mit den gewählten Dateinamen, kommagetrennt im Parameter `param`
 (z. B. `…&files=a.pdf,b.jpg`), standardmäßig in einem neuen Tab.
@@ -397,13 +398,34 @@ rex_extension::register('MEDIAPLACE_BATCH_ACTIONS', static function (rex_extensi
 });
 ```
 
+Kategorie-Aktionen lädt MediaPlace beim Öffnen des Dreipunkt-Menüs nach (`rex-api-call=mediaplace_category_actions`,
+nur für Kategorien, auf die der Benutzer Zugriff hat). `type => 'link'` öffnet `url` in einem neuen Tab. `type => 'post'`
+fragt – wenn `confirm` gesetzt ist – nach, schickt einen POST an `url` und erwartet JSON `{"ok": true, "message": "…"}`;
+die Meldung erscheint als Toast, danach werden Kategoriebaum und Schilder neu geladen. Den CSRF-Schutz bringt das
+AddOn in der `url` mit, z. B. über `rex_api_function::getUrlParams()`:
+
+```php
+rex_extension::register('MEDIAPLACE_CATEGORY_ACTIONS', static function (rex_extension_point $ep): array {
+    $actions = $ep->getSubject();
+    $id = (int) $ep->getParam('category_id');
+    $actions[] = [
+        'label' => 'Ordner schützen',
+        'icon' => 'fa-solid fa-lock',
+        'type' => 'post',
+        'url' => rex_url::backendController(array_merge(rex_api_mein_addon_protect::getUrlParams(), ['category_id' => $id]), false),
+        'confirm' => 'Ordner wirklich schützen?',
+    ];
+    return $actions;
+});
+```
+
 Schilder fragt MediaPlace gebündelt für die gerade sichtbaren Dateien und Kategorien ab
 (`rex-api-call=mediaplace_badges`) – egal, aus welcher Quelle die Kartendaten kommen. Ohne Anmeldung an einem der beiden
 Extension Points gibt es keine Abfrage. `label` erscheint als Tooltip und für Screenreader.
 
 Rechte prüft das anmeldende AddOn selbst (nur anmelden, wenn der Benutzer die Aktion ausführen darf). Ein Beispiel ist
-[KLXM Restricted](https://github.com/KLXM/klxm_restricted): Dateifreigaben aus der Auswahl erstellen und die Freigaben
-einer Datei mit ihren Downloads im Detailfenster.
+[KLXM Restricted](https://github.com/KLXM/klxm_restricted): Dateifreigaben aus der Auswahl erstellen, die Freigaben
+einer Datei mit ihren Downloads im Detailfenster und „Ordner schützen“ im Dreipunkt-Menü.
 
 ### Eigenes Backend-Theme mit MediaPlace kombinieren
 
