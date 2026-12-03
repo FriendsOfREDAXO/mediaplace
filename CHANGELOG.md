@@ -5,6 +5,10 @@
 ### Neu
 - **Eigene Einträge im Kategorie-Menü:** Extension Point `MEDIAPLACE_CATEGORY_ACTIONS` – andere AddOns ergänzen das Dreipunkt-Menü einer Kategorie um eigene Aktionen: als Link (neuer Tab) oder als Aktion mit Rückfrage, Rückmeldung als Toast und anschließendem Neuladen von Kategoriebaum und Schildern. Die Einträge werden beim Öffnen nachgeladen (neuer Endpunkt `mediaplace_category_actions`, nur für Kategorien mit Zugriff). Erster Nutzer: KLXM Restricted („Ordner schützen“, „Zugriff einstellen …“).
 
+### Behoben
+- Knöpfe anderer AddOns in der Leiste der Mehrfachauswahl (`MEDIAPLACE_BATCH_ACTIONS`) hatten keine Gestaltung – jetzt wie die eigenen Knöpfe (Rahmen in der Akzentfarbe, unter 1100 px nur Symbol mit Tooltip).
+- Das Kategorie-Menü richtet sich nach dem Nachladen der zusätzlichen Einträge neu aus und ragt nicht mehr über den Rand.
+
 ## Version 3.7.0 – 2026-12-03
 
 ### Neu

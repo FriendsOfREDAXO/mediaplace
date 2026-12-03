@@ -5403,6 +5403,7 @@ body.rex-theme-dark #mp-overlay .mp-alt-missing-nav {
     #mp-overlay .mp-batch-delete-btn,
     #mp-overlay .mp-batch-remove-from-collection-btn,
     #mp-overlay .mp-batch-clear-btn,
+    #mp-overlay .mp-batch-ext-btn,
     #mp-overlay .mp-provider-batch-select-all,
     #mp-overlay .mp-provider-batch-import-btn,
     #mp-overlay .mp-provider-batch-clear-btn {
@@ -5417,6 +5418,7 @@ body.rex-theme-dark #mp-overlay .mp-alt-missing-nav {
     #mp-overlay .mp-batch-delete-btn i,
     #mp-overlay .mp-batch-remove-from-collection-btn i,
     #mp-overlay .mp-batch-clear-btn i,
+    #mp-overlay .mp-batch-ext-btn i,
     #mp-overlay .mp-provider-batch-select-all i,
     #mp-overlay .mp-provider-batch-import-btn i,
     #mp-overlay .mp-provider-batch-clear-btn i {
@@ -5751,6 +5753,41 @@ body.rex-theme-dark #mp-overlay .mp-alt-missing-nav {
 }
 #mp-overlay .mp-batch-remove-from-collection-btn:hover {
     background: var(--mp-confirm-btn-hover-bg);
+}
+
+/* Aktionen anderer AddOns (MEDIAPLACE_BATCH_ACTIONS): gleiche Größe wie die
+   eigenen Knöpfe, als Rahmen-Knopf in der Akzentfarbe -- so bleiben
+   „Verschieben“/„Löschen“ die Hauptaktionen. */
+#mp-overlay .mp-batch-ext-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    background: transparent;
+    color: var(--mp-confirm-btn-bg);
+    border: 1px solid var(--mp-confirm-btn-bg);
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+}
+#mp-overlay .mp-batch-ext-btn:hover,
+#mp-overlay .mp-batch-ext-btn:focus-visible {
+    background: var(--mp-confirm-btn-bg);
+    color: #fff;
+}
+/* Weniger Platz: nur das Symbol (Beschriftung bleibt als Tooltip) */
+@media (max-width: 1100px) {
+    #mp-overlay .mp-batch-ext-btn {
+        padding: 7px 11px;
+        font-size: 0;
+        gap: 0;
+    }
+    #mp-overlay .mp-batch-ext-btn i {
+        font-size: 15px;
+    }
 }
 
 /* ---- Batch-Footer (Cloud-Provider-Massenimport, siehe
@@ -7213,6 +7250,7 @@ body.rex-theme-dark #mp-overlay .mp-alt-hint {
 #mp-overlay.mp-compact .mp-batch-delete-btn,
 #mp-overlay.mp-compact .mp-batch-remove-from-collection-btn,
 #mp-overlay.mp-compact .mp-batch-clear-btn,
+#mp-overlay.mp-compact .mp-batch-ext-btn,
 #mp-overlay.mp-compact .mp-provider-batch-select-all,
 #mp-overlay.mp-compact .mp-provider-batch-import-btn,
 #mp-overlay.mp-compact .mp-provider-batch-clear-btn {
@@ -7227,6 +7265,7 @@ body.rex-theme-dark #mp-overlay .mp-alt-hint {
 #mp-overlay.mp-compact .mp-batch-delete-btn i,
 #mp-overlay.mp-compact .mp-batch-remove-from-collection-btn i,
 #mp-overlay.mp-compact .mp-batch-clear-btn i,
+#mp-overlay.mp-compact .mp-batch-ext-btn i,
 #mp-overlay.mp-compact .mp-provider-batch-select-all i,
 #mp-overlay.mp-compact .mp-provider-batch-import-btn i,
 #mp-overlay.mp-compact .mp-provider-batch-clear-btn i {
