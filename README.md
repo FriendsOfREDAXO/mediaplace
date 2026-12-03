@@ -26,7 +26,7 @@ Es ist kein extra Uploader-AddOn mehr erforderlich. MediaPlace unterstützt chun
 - Responsive Compact-Mode fürs schmale Fenster, Dark Mode Toggle
 - Sieht aus wie REDAXO, weil es sich an `be_style` orientiert
 
-**Video.js** (sobald das [videojs](https://github.com/FriendsOfREDAXO/videojs)-AddOn installiert ist): Videos und Audios erscheinen im Detail-Panel im Player der Website – mit Standbild, Untertiteln und Kapiteln aus dem Medienpool.
+**Eigener Player** (z. B. mit dem [videojs](https://github.com/FriendsOfREDAXO/videojs)-AddOn): Videos erscheinen im Detail-Panel im Player der Website – mit Standbild, Untertiteln und Kapiteln aus dem Medienpool. Andere AddOns melden sich dafür am Extension Point `MEDIAPLACE_DETAIL_PLAYER` an.
 
 **ffmpeg-Integration** (sobald das [ffmpeg](https://github.com/FriendsOfREDAXO/ffmpeg)-Addon installiert ist)
 - Echte Video-Vorschau im Grid statt Datei-Icon – wahlweise animiert oder als (deutlich günstigeres) Einzelbild, komplett abschaltbar
@@ -347,6 +347,29 @@ rex_extension::register('MEDIAPLACE_WIDGET_TYPES', function (rex_extension_point
 ```
 
 `MyWidget` implementiert nur `normalizeValue(mixed $value): mixed` fürs Speichern; das Fragment bekommt `$field`, `$value`, `$info` und `$clangs` und liefert nur den Feldkörper (die Hülle kommt vom Dispatcher). Passt der Wert nicht ins generische Einzelfeld-Schema, lässt sich das Auslesen beim Speichern per `MP.registerFieldCollector(widgetType, function (key, panelEl) { return value; })` anpassen.
+
+### Vorschau durch eigene Lösung ersetzen
+
+Andere AddOns können die Vorschau im Detail-Panel ersetzen, ohne dass MediaPlace sie kennen muss. Gibt der Extension
+Point HTML zurück, erscheint es statt des Standards; leer = Standard.
+
+| Extension Point | ersetzt | Parameter |
+|---|---|---|
+| `MEDIAPLACE_DETAIL_PREVIEW` | Bildvorschau samt Knöpfen (z. B. eigene Bildbearbeitung) | `filename`, `info` |
+| `MEDIAPLACE_DETAIL_PLAYER` | Player für Video und Audio (z. B. [videojs](https://github.com/FriendsOfREDAXO/videojs)) | `filename`, `type` (`video`/`audio`), `info` |
+
+```php
+rex_extension::register('MEDIAPLACE_DETAIL_PLAYER', static function (rex_extension_point $ep): string {
+    if ('' !== $ep->getSubject()) {
+        return $ep->getSubject(); // ein anderes AddOn war schneller
+    }
+    return MeinPlayer::html((string) $ep->getParam('filename'));
+});
+```
+
+Das Detail-Panel kommt per Ajax: Skripte des eigenen Players müssen mit nachträglich eingefügtem HTML zurechtkommen
+(z. B. Web Components oder ein `MutationObserver`). Die Knöpfe unter der Vorschau (Optimieren, Schneiden, Untertitel,
+technische Details) bleiben erhalten.
 
 ### Eigenes Backend-Theme mit MediaPlace kombinieren
 

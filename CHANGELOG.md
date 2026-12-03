@@ -3,7 +3,8 @@
 ## Version 3.6.0 – 2026-12-03
 
 ### Neu
-- **Video.js-Player in der Vorschau** (optional): Ist das AddOn [videojs](https://github.com/FriendsOfREDAXO/videojs) installiert, zeigt das Detail-Panel Videos und Audios im Player der Website – mit Standbild, Untertiteln und Kapiteln aus dem Medienpool und der eingestellten Gestaltung. Ohne videojs bleibt der Player des Browsers.
+- **Eigener Player in der Vorschau**: Neuer Extension Point `MEDIAPLACE_DETAIL_PLAYER` – andere AddOns können den Player für Video und Audio im Detail-Panel ersetzen (Parameter `filename`, `type`, `info`). Das AddOn [videojs](https://github.com/FriendsOfREDAXO/videojs) nutzt ihn ab 1.0.0-beta.3: Videos erscheinen dann im Player der Website, mit Standbild, Untertiteln und Kapiteln. Ohne Anmeldung bleibt der Player des Browsers.
+- README: Abschnitt „Vorschau durch eigene Lösung ersetzen“ (auch `MEDIAPLACE_DETAIL_PREVIEW` für Bilder).
 
 ## Version 3.5.0 – 2026-12-01
 

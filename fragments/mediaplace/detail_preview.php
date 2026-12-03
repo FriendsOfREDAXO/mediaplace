@@ -19,17 +19,13 @@ use FriendsOfRedaxo\Mediaplace\DetailPanelFormatter;
 $info = $this->getVar('info');
 $filename = $info['filename'];
 
-// Optional: Ist das AddOn videojs installiert, zeigt die Vorschau Video und Audio im Player der Website (mit
-// Standbild, Untertiteln und Kapiteln aus dem Medienpool). Sonst der Player des Browsers.
-$videojsPlayer = static function (string $filename): string {
-    if (!rex_addon::get('videojs')->isAvailable() || !class_exists(\FriendsOfRedaxo\VideoJs\VideoJs::class)) {
-        return '';
-    }
-    try {
-        return \FriendsOfRedaxo\VideoJs\VideoJs::player($filename)->html();
-    } catch (\Throwable) {
-        return '';
-    }
+// Andere AddOns können den Player für Video und Audio ersetzen (z. B. videojs). Leer = Player des Browsers.
+$customPlayer = static function (string $type) use ($filename, $info): string {
+    return (string) rex_extension::registerPoint(new rex_extension_point('MEDIAPLACE_DETAIL_PLAYER', '', [
+        'filename' => $filename,
+        'type' => $type,
+        'info' => $info,
+    ]));
 };
 ?>
 <?php if ($info['is_image']): ?>
@@ -74,8 +70,8 @@ $videojsPlayer = static function (string $filename): string {
     <?php endif; ?>
 <?php elseif (DetailPanelFormatter::isVideoFilename($filename)): ?>
     <?php $vidSrc = DetailPanelFormatter::mediaFileUrl($filename, $info['updatedate'], $info['filesize']); ?>
-    <?php $player = $videojsPlayer($filename); ?>
-    <div class="mp-detail-preview mp-detail-preview-video<?= '' !== $player ? ' mp-detail-preview-videojs' : '' ?>">
+    <?php $player = $customPlayer('video'); ?>
+    <div class="mp-detail-preview mp-detail-preview-video<?= '' !== $player ? ' mp-detail-preview-custom-player' : '' ?>">
         <?php if ('' !== $player): ?>
             <?= $player ?>
         <?php else: ?>
@@ -112,8 +108,8 @@ $videojsPlayer = static function (string $filename): string {
     <?php endif; ?>
 <?php elseif (DetailPanelFormatter::isAudioFilename($filename)): ?>
     <?php $audSrc = DetailPanelFormatter::mediaFileUrl($filename, $info['updatedate'], $info['filesize']); ?>
-    <?php $player = $videojsPlayer($filename); ?>
-    <div class="mp-detail-preview mp-detail-preview-audio<?= '' !== $player ? ' mp-detail-preview-videojs' : '' ?>">
+    <?php $player = $customPlayer('audio'); ?>
+    <div class="mp-detail-preview mp-detail-preview-audio<?= '' !== $player ? ' mp-detail-preview-custom-player' : '' ?>">
         <i class="<?= rex_escape(DetailPanelFormatter::fileIconClass($filename)) ?>"></i>
         <?php if ('' !== $player): ?>
             <?= $player ?>
