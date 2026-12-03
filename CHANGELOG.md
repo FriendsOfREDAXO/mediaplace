@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 3.7.0 – 2026-12-03
+
+### Neu
+- **Eigene Aktionen bei Mehrfachauswahl:** Extension Point `MEDIAPLACE_BATCH_ACTIONS` – andere AddOns fügen der Leiste unten eigene Knöpfe hinzu; sie öffnen eine Adresse mit den gewählten Dateinamen. Erster Nutzer: KLXM Restricted („Freigabe erstellen“).
+- README: Abschnitt „Eigene Aktionen für ausgewählte Dateien und im Detailfenster“ (`MEDIAPLACE_BATCH_ACTIONS`, `MEDIAPLACE_DETAIL_TOOLS`).
+
 ## Version 3.6.0 – 2026-12-03
 
 ### Neu

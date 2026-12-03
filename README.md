@@ -371,6 +371,34 @@ Das Detail-Panel kommt per Ajax: Skripte des eigenen Players müssen mit nachtr�
 (z. B. Web Components oder ein `MutationObserver`). Die Knöpfe unter der Vorschau (Optimieren, Schneiden, Untertitel,
 technische Details) bleiben erhalten.
 
+### Eigene Aktionen für ausgewählte Dateien und im Detailfenster
+
+Andere AddOns hängen eigene Aktionen an, ohne dass MediaPlace sie kennen muss:
+
+| Extension Point | wo | Rückgabe |
+|---|---|---|
+| `MEDIAPLACE_BATCH_ACTIONS` | Leiste unten bei Mehrfachauswahl | Liste von Aktionen `['label', 'icon', 'url', 'param' => 'files', 'target' => '_blank' \| '_self']` |
+| `MEDIAPLACE_DETAIL_TOOLS` | Detailfenster, unter Titel und Metadaten | HTML (Parameter `filename`, `info`) |
+
+Eine Batch-Aktion öffnet `url` mit den gewählten Dateinamen, kommagetrennt im Parameter `param`
+(z. B. `…&files=a.pdf,b.jpg`), standardmäßig in einem neuen Tab.
+
+```php
+rex_extension::register('MEDIAPLACE_BATCH_ACTIONS', static function (rex_extension_point $ep): array {
+    $actions = $ep->getSubject();
+    $actions[] = [
+        'label' => 'Freigabe erstellen',
+        'icon' => 'fa-solid fa-share-nodes',
+        'url' => rex_url::backendPage('mein_addon/neu', [], false),
+    ];
+    return $actions;
+});
+```
+
+Rechte prüft das anmeldende AddOn selbst (nur anmelden, wenn der Benutzer die Aktion ausführen darf). Ein Beispiel ist
+[KLXM Restricted](https://github.com/KLXM/klxm_restricted): Dateifreigaben aus der Auswahl erstellen und die Freigaben
+einer Datei mit ihren Downloads im Detailfenster.
+
 ### Eigenes Backend-Theme mit MediaPlace kombinieren
 
 Das Overlay ist komplett über CSS-Custom-Properties (`--mp-*`) eingefärbt, keine Farbe steht hart im Markup oder JS. Ob und wie es auf Dark Mode reagiert, entscheiden vier Blöcke in `assets/mediaplace.css`:
