@@ -379,6 +379,8 @@ Andere AddOns hängen eigene Aktionen an, ohne dass MediaPlace sie kennen muss:
 |---|---|---|
 | `MEDIAPLACE_BATCH_ACTIONS` | Leiste unten bei Mehrfachauswahl | Liste von Aktionen `['label', 'icon', 'url', 'param' => 'files', 'target' => '_blank' \| '_self']` |
 | `MEDIAPLACE_DETAIL_TOOLS` | Detailfenster, unter Titel und Metadaten | HTML (Parameter `filename`, `info`) |
+| `MEDIAPLACE_FILE_BADGES` | Schilder an Karten, Listenzeilen und Media-Wall | Map Dateiname → Liste `['icon', 'label', 'tone' => 'warning' \| 'info' \| 'default']` (Parameter `filenames`) |
+| `MEDIAPLACE_CATEGORY_BADGES` | Symbol hinter dem Namen im Kategoriebaum | Map Kategorie-ID → Liste wie oben (Parameter `category_ids`) |
 
 Eine Batch-Aktion öffnet `url` mit den gewählten Dateinamen, kommagetrennt im Parameter `param`
 (z. B. `…&files=a.pdf,b.jpg`), standardmäßig in einem neuen Tab.
@@ -394,6 +396,10 @@ rex_extension::register('MEDIAPLACE_BATCH_ACTIONS', static function (rex_extensi
     return $actions;
 });
 ```
+
+Schilder fragt MediaPlace gebündelt für die gerade sichtbaren Dateien und Kategorien ab
+(`rex-api-call=mediaplace_badges`) – egal, aus welcher Quelle die Kartendaten kommen. Ohne Anmeldung an einem der beiden
+Extension Points gibt es keine Abfrage. `label` erscheint als Tooltip und für Screenreader.
 
 Rechte prüft das anmeldende AddOn selbst (nur anmelden, wenn der Benutzer die Aktion ausführen darf). Ein Beispiel ist
 [KLXM Restricted](https://github.com/KLXM/klxm_restricted): Dateifreigaben aus der Auswahl erstellen und die Freigaben

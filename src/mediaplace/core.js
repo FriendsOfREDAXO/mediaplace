@@ -176,6 +176,7 @@ import {
 } from './modules/upload.js';
 import { askAltTexts } from './modules/upload_alt.js';
 import { initAiAlt, openBulkPanel } from './modules/ai_alt.js';
+import { initBadges } from './modules/badges.js';
 import { initAiTags } from './modules/ai_tags.js';
 import {
     initMultiselect,
@@ -1206,6 +1207,8 @@ import {
         canOptimizeVideo = root.dataset.optimizeVideoAvailable === '1';
         canAccessRootCategory = !root.dataset.canAccessRootCategory || root.dataset.canAccessRootCategory === '1';
         mediaBaseUrl = root.dataset.mediaBaseUrl || '';
+        // Schilder anderer AddOns an Dateien und Kategorien (MEDIAPLACE_FILE_BADGES / MEDIAPLACE_CATEGORY_BADGES)
+        initBadges(root.dataset.badgesUrl || '');
         // Aktionen anderer AddOns für die Mehrfachauswahl (MEDIAPLACE_BATCH_ACTIONS)
         try {
             batchActions = root.dataset.batchActions ? JSON.parse(root.dataset.batchActions) : [];

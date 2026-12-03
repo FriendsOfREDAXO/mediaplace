@@ -4,7 +4,8 @@
 
 ### Neu
 - **Eigene Aktionen bei Mehrfachauswahl:** Extension Point `MEDIAPLACE_BATCH_ACTIONS` – andere AddOns fügen der Leiste unten eigene Knöpfe hinzu; sie öffnen eine Adresse mit den gewählten Dateinamen. Erster Nutzer: KLXM Restricted („Freigabe erstellen“).
-- README: Abschnitt „Eigene Aktionen für ausgewählte Dateien und im Detailfenster“ (`MEDIAPLACE_BATCH_ACTIONS`, `MEDIAPLACE_DETAIL_TOOLS`).
+- **Schilder anderer AddOns:** Extension Points `MEDIAPLACE_FILE_BADGES` und `MEDIAPLACE_CATEGORY_BADGES` – z. B. ein Schloss an geschützten Dateien und Kategorien. MediaPlace fragt gebündelt für die sichtbaren Elemente ab (neuer Endpunkt `mediaplace_badges`), unabhängig von der Datenquelle der Karten.
+- README: Abschnitt „Eigene Aktionen für ausgewählte Dateien und im Detailfenster“ (`MEDIAPLACE_BATCH_ACTIONS`, `MEDIAPLACE_DETAIL_TOOLS`, Schilder).
 
 ## Version 3.6.0 – 2026-12-03
 

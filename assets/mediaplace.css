@@ -7947,3 +7947,22 @@ body.rex-theme-dark .mp-alt-upload-list textarea, body.rex-theme-dark .mp-alt-up
 #mp-overlay .mp-detail-main .mp-alt-missing-hint {
     margin: 0 0 10px;
 }
+
+/* Schilder anderer AddOns (MEDIAPLACE_FILE_BADGES / MEDIAPLACE_CATEGORY_BADGES), siehe modules/badges.js */
+#mp-overlay .mp-card, #mp-overlay .mp-masonry-card { position: relative; }
+#mp-overlay .mp-card > .mp-ext-badges, #mp-overlay .mp-masonry-card > .mp-ext-badges {
+    position: absolute; top: 8px; right: 8px; z-index: 3; display: flex; gap: 4px; pointer-events: auto;
+}
+#mp-overlay .mp-list-name-wrap .mp-ext-badges { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
+#mp-overlay .mp-ext-badges--cat { display: inline-flex; gap: 3px; margin-left: 6px; }
+#mp-overlay .mp-ext-badge {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-width: 22px; height: 22px; padding: 0 6px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; line-height: 1; color: #fff; background: #4b5563;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+}
+#mp-overlay .mp-ext-badge--warning { background: #b45309; }
+#mp-overlay .mp-ext-badge--info { background: #1d4ed8; }
+#mp-overlay .mp-ext-badges--cat .mp-ext-badge { min-width: 0; height: auto; padding: 0; background: none; box-shadow: none; color: #b45309; font-size: 12px; }
+#mp-overlay .mp-ext-badges--cat .mp-ext-badge--info { color: #1d4ed8; }
+#mp-overlay .mp-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
