@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 3.8.1 – 2026-12-07
+
+### Behoben
+- **Dateityp-Vorgabe von Medienfeldern** (`REX_MEDIA`/`REX_MEDIALIST`, YForm `be_media` mit „types“, z. B. nur PDF): Die Einschränkung wird jetzt serverseitig angewandt. Bisher wurde erst die geladene Seite gefiltert – lagen dort keine passenden Dateien, blieb die Liste leer oder unvollständig, bis man „Mehr laden“ klickte. Zähler der Typ-Reiter berücksichtigen die Vorgabe ebenfalls (#32).
+- **Kategorie-Vorgabe von Medienfeldern** („category“): MediaPlace öffnet jetzt in dieser Kategorie statt in der zuletzt genutzten. Die zuletzt genutzte Kategorie bzw. Sammlung bleibt für das nächste freie Öffnen erhalten (#32).
+- Das klassische Medienpool-Popup (`page=mediapool/media` mit `args[types]` bzw. `rex_file_category`) reicht beide Vorgaben ebenfalls an MediaPlace weiter.
+
 ## Version 3.8.0 – 2026-12-03
 
 ### Neu

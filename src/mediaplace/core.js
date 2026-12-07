@@ -658,6 +658,26 @@ import {
         return allowedExtensions.indexOf(fileExtension(filename)) !== -1;
     }
 
+    // filter[types]-Parameter fuer Liste und Typ-Zaehler: Endungen des Typ-Tabs
+    // (null = kein Tab-Filter), geschnitten mit der harten Beschraenkung
+    // allowedExtensions. Ohne diese Server-Seite filterte allowedExtensions nur
+    // die bereits geladene Seite -- lagen auf Seite 1 keine passenden Dateien
+    // (z. B. be_media-Feld nur fuer PDFs), blieb das Raster leer, bis man
+    // "Mehr laden" klickte (Issue #32). Leere Schnittmenge (z. B. Tab "Bilder"
+    // bei nur PDF erlaubt): Platzhalter-Endung, die nie trifft -- ein leerer
+    // filter[types] wuerde serverseitig ignoriert und alles liefern.
+    var NO_MATCH_EXTENSION = 'mp-no-match';
+    function typesFilterParam(tabExtensions) {
+        var list = tabExtensions || null;
+        if (allowedExtensions) {
+            list = list
+                ? list.filter(function (ext) { return allowedExtensions.indexOf(ext) !== -1; })
+                : allowedExtensions.slice();
+            if (!list.length) list = [NO_MATCH_EXTENSION];
+        }
+        return list ? '&filter[types]=' + encodeURIComponent(list.join(',')) : '';
+    }
+
     /**
      * Re-render files from the cached lastLoadedFiles with current filter/sort.
      */
@@ -803,9 +823,7 @@ import {
         // Harter Server-Filter analog zum Typ-Tab -- "other" hat keine
         // Endungsliste (siehe TYPE_EXTENSIONS-Kommentar) und bleibt daher wie
         // bisher rein client-seitig gefiltert.
-        if (TYPE_EXTENSIONS[getCurrentFilter()]) {
-            endpoint += '&filter[types]=' + encodeURIComponent(TYPE_EXTENSIONS[getCurrentFilter()].join(','));
-        }
+        endpoint += typesFilterParam(TYPE_EXTENSIONS[getCurrentFilter()]);
         if (SORT_API_MAP[getCurrentSort()]) {
             endpoint += '&sort=' + encodeURIComponent(SORT_API_MAP[getCurrentSort()]);
         }
@@ -875,7 +893,10 @@ import {
         // in denselben Request ein (siehe buildBaseFilterParams()), muessen
         // also auch im Cache-Schluessel stehen, sonst zeigt ein Tag-Wechsel
         // kurzzeitig die Zaehler des vorherigen Tag-Filters.
-        return currentCat + '|' + mediaQuery + '|' + (getActiveCollectionId() || '') + '|' + (altMissingActive ? '1' : '0') + '|' + getSelectedTagFilters().join(',');
+        // allowedExtensions ebenso: geht ueber typesFilterParam() in die Zaehl-
+        // Requests ein und unterscheidet sich je Aufruf (be_media-Feld mit/ohne
+        // Typ-Vorgabe).
+        return currentCat + '|' + mediaQuery + '|' + (getActiveCollectionId() || '') + '|' + (altMissingActive ? '1' : '0') + '|' + getSelectedTagFilters().join(',') + '|' + (allowedExtensions ? allowedExtensions.join(',') : '');
     }
 
     function fetchTypeCounts() {
@@ -886,10 +907,7 @@ import {
         var fetchMediaList = mediaListFetcher();
 
         function fetchCount(typeKey) {
-            var endpoint = 'media?per_page=1&page=1' + base;
-            if (TYPE_EXTENSIONS[typeKey]) {
-                endpoint += '&filter[types]=' + encodeURIComponent(TYPE_EXTENSIONS[typeKey].join(','));
-            }
+            var endpoint = 'media?per_page=1&page=1' + base + typesFilterParam(TYPE_EXTENSIONS[typeKey]);
             return fetchMediaList(endpoint)
                 .then(function (payload) {
                     var meta = (payload && payload.meta) ? payload.meta : {};
@@ -4521,6 +4539,22 @@ import {
             viewMode = 'grid';
         }
         setActiveCollection(features.collections ? (localStorage.getItem('mp_active_collection') || null) : null);
+        // options.categoryId: vom Aufrufer vorgegebene Start-Kategorie (z. B.
+        // REX_MEDIA-/YForm-be_media-Feld mit "category"-Arg, siehe
+        // mediaplace_classic.js widgetOptions()). Hat Vorrang vor der zuletzt
+        // genutzten Kategorie/Sammlung, wird aber bewusst NICHT in mp_cat
+        // gespeichert -- das naechste freie Oeffnen landet wieder dort, wo der
+        // Nutzer zuletzt war. Fehlt das Recht auf die Kategorie, faellt
+        // loadFiles() beim 403 ohnehin auf "Alle Medien" zurueck (Issue #32).
+        if (typeof options.categoryId === 'number' && options.categoryId >= 0) {
+            currentCat = options.categoryId;
+            // setActiveCollection(null) loescht mp_active_collection -- die
+            // gemerkte Sammlung soll aber fuer das naechste freie Oeffnen
+            // erhalten bleiben.
+            var storedCollection = localStorage.getItem('mp_active_collection');
+            setActiveCollection(null);
+            if (storedCollection) localStorage.setItem('mp_active_collection', storedCollection);
+        }
         // Bewusst NICHT ueber localStorage persistiert (anders als
         // mp_active_collection/mp_cat oben) -- "Medien ohne ALT-Text" ist
         // eine Wartungs-/Diagnoseansicht, kein Arbeitsbereich, in den man

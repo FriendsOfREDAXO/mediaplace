@@ -23,6 +23,28 @@ $openerInputField = isset($openerInputField) ? (string) $openerInputField : '';
 $isMedialist = str_starts_with($openerInputField, 'REX_MEDIALIST_');
 $closeHref = rex_url::backendPage('');
 
+// Vorgaben des aufrufenden Felds (REX_MEDIA[n]/REX_MEDIALIST[n], YForm be_media):
+// "category"-Arg kommt als rex_file_category, "types"-Arg als args[types]
+// (siehe var_media.php/var_medialist.php bzw. openREXMedia() in mediapool.js).
+// Bewusst rex_request statt $rexFileCategory: das faellt auf die zuletzt
+// im klassischen Medienpool gewaehlte Kategorie (Session) zurueck und waere
+// damit keine Vorgabe des Felds (Issue #32).
+$pickerOptions = [];
+$requestedCategory = rex_request('rex_file_category', 'int', -1);
+if ($requestedCategory >= 0) {
+    $pickerOptions['categoryId'] = $requestedCategory;
+}
+$requestedTypes = isset($args) && is_array($args) ? trim((string) ($args['types'] ?? '')) : '';
+if ('' !== $requestedTypes && '*' !== $requestedTypes) {
+    $extensions = array_values(array_filter(array_map(
+        static fn (string $ext): string => ltrim(strtolower(trim($ext)), '.'),
+        explode(',', $requestedTypes),
+    ), static fn (string $ext): bool => '' !== $ext));
+    if ([] !== $extensions) {
+        $pickerOptions['allowedExtensions'] = $extensions;
+    }
+}
+
 $deepLinkFilename = '';
 if (isset($fileId) && (int) $fileId > 0) {
     $sql = rex_sql::factory();
@@ -45,6 +67,11 @@ if (isset($fileId) && (int) $fileId > 0) {
     var isMedialist = <?= json_encode($isMedialist) ?>;
     var closeHref = <?= json_encode($closeHref) ?>;
     var deepLinkFilename = <?= json_encode($deepLinkFilename) ?>;
+    var pickerOptions = <?= json_encode((object) $pickerOptions) ?>;
+
+    function withPicker(options) {
+        return Object.assign({}, pickerOptions, options);
+    }
 
     function finishSingle(filename) {
         var defaultPrevented = false;
@@ -91,9 +118,9 @@ if (isset($fileId) && (int) $fileId > 0) {
                 // Deep-Link + Mehrfachauswahl kommt beim klassischen Vertrag nicht vor
                 // (REX_MEDIALIST view() nutzt file_name nur zur reinen Ansicht, nicht
                 // kombiniert mit Mehrfachauswahl) -- deepLinkFilename bleibt hier ungenutzt.
-                window.MP.open(finishMulti, { multiple: true, fullscreen: true, onClose: function () { window.close(); } });
+                window.MP.open(finishMulti, withPicker({ multiple: true, fullscreen: true, onClose: function () { window.close(); } }));
             } else if (openerField) {
-                window.MP.openFile(deepLinkFilename, finishSingle, { fullscreen: true, onClose: function () { window.close(); } });
+                window.MP.openFile(deepLinkFilename, finishSingle, withPicker({ fullscreen: true, onClose: function () { window.close(); } }));
             } else if (deepLinkFilename) {
                 // Direkter Deep-Link ohne Popup-Kontext, z.B. ?page=mediapool/media&file_id=127:
                 // Overlay oeffnet direkt mit sichtbarem Detail-Panel fuer diese Datei. callback
