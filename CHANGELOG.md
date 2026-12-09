@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 3.9.0 – unveröffentlicht
+## Version 3.9.0 – 2026-12-09
 
 ### Neu
 - **Metadaten für viele Dateien auf einmal bearbeiten:** „Metadaten bearbeiten“ in der Leiste der Mehrfachauswahl und „Metadaten aller Dateien bearbeiten“ im Kategorie-Menü. Je Metainfo-Feld eine Aktion: *nur leere füllen*, *überschreiben*, *anhängen* (Text) oder *leeren* – z. B. Copyright nur dort setzen, wo noch keines vergeben ist. Unterstützt Text, Textarea, Auswahl (auch mehrfach), Radio und Checkbox; Felder anderer AddOns erscheinen automatisch (z. B. die KI-Kennzeichnung von image_ki_marker). Feld-Einschränkungen auf Kategorien werden beachtet.
