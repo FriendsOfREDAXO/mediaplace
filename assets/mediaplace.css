@@ -8009,3 +8009,55 @@ body.rex-theme-dark .mp-alt-upload-list textarea, body.rex-theme-dark .mp-alt-up
 /* Einträge anderer AddOns im Kategorie-Menü (MEDIAPLACE_CATEGORY_ACTIONS) */
 #mp-overlay .mp-cat-ext-btn-warning i { color: #b45309; }
 #mp-overlay .mp-cat-ext-btn-danger { color: #b42318; }
+
+/* Massenbearbeitung von Metadaten (modules/meta_bulk.js) */
+.mp-cat-move-modal.mp-meta-bulk-modal {
+    max-width: 820px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.mp-meta-bulk-table,
+.mp-meta-bulk-preview-table,
+.mp-meta-bulk-runs {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.mp-meta-bulk-table th,
+.mp-meta-bulk-preview-table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--mp-status-text);
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--mp-detail-border);
+}
+.mp-meta-bulk-table td,
+.mp-meta-bulk-preview-table td,
+.mp-meta-bulk-runs td {
+    padding: 6px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--mp-detail-border);
+}
+.mp-meta-bulk-table td:first-child { width: 32%; }
+.mp-meta-bulk-table td:nth-child(2) { width: 24%; }
+.mp-meta-bulk-table td:first-child label { font-weight: normal; margin: 0; }
+.mp-meta-bulk-row-active td:first-child label { font-weight: 600; }
+.mp-meta-bulk-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 10px 4px 0;
+    font-weight: normal;
+}
+.mp-meta-bulk-hint,
+.mp-meta-bulk-muted {
+    color: var(--mp-status-text);
+    font-size: 12px;
+}
+.mp-meta-bulk-hint { margin: 8px 0 0; }
+.mp-meta-bulk-summary { margin: 0 0 6px; }
+.mp-meta-bulk-warning { color: #b45309; margin: 6px 0 0; }
+.mp-meta-bulk-done { margin: 0 0 8px; }
+.mp-meta-bulk-spacer { flex: 1; }
+.mp-meta-bulk-runs-action { text-align: right; white-space: nowrap; }

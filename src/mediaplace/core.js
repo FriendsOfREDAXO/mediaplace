@@ -39,6 +39,7 @@ import {
     showAlertModal,
 } from './modules/modals.js';
 import { initToast, showToast } from './modules/toast.js';
+import { initMetaBulk, openMetaBulk, metaBulkAvailable } from './modules/meta_bulk.js';
 import {
     initLightbox,
     isFullscreenMode,
@@ -1475,6 +1476,7 @@ import {
                         '<div class="mp-batch-actions">' +
                             '<button type="button" class="mp-batch-move-btn" title="' + escAttr(t('mediaplace_move_selection')) + '"><i class="fa-solid fa-folder-open"></i> ' + t('mediaplace_move_selection') + '</button>' +
                             '<button type="button" class="mp-batch-delete-btn" title="' + escAttr(t('mediaplace_delete_selection')) + '"><i class="fa-solid fa-trash-can"></i> ' + t('mediaplace_delete_selection') + '</button>' +
+                            (metaBulkAvailable() ? '<button type="button" class="mp-batch-meta-btn" title="' + escAttr(t('mediaplace_meta_bulk_selection')) + '"><i class="fa-solid fa-pen-to-square"></i> ' + t('mediaplace_meta_bulk_selection') + '</button>' : '') +
                             // Nur sichtbar innerhalb einer aktiven Sammlung
                             // (Verschieben/Loeschen dort ausgeblendet, siehe
                             // updateCollectionDragSelectionUI() in
@@ -1735,6 +1737,10 @@ import {
             showDetail: showDetail,
         });
 
+        initMetaBulk({
+            loadFiles: loadFiles,
+            getCurrentCat: function () { return currentCat; },
+        });
         initCategories({
             overlay: overlay,
             sidebar: sidebar,
@@ -2537,6 +2543,17 @@ import {
                 return;
             }
 
+            var bulkMetaBtn = e.target.closest('.mp-cat-bulk-meta-btn');
+            if (bulkMetaBtn) {
+                e.preventDefault();
+                e.stopPropagation();
+                closeCatMenu();
+                var bulkMetaCatId = parseInt(bulkMetaBtn.getAttribute('data-bulk-cat'), 10) || 0;
+                if (bulkMetaCatId <= 0) return;
+                openMetaBulk({ category_id: bulkMetaCatId }, t('mediaplace_meta_bulk_scope_category', { name: escAttr(bulkMetaBtn.getAttribute('data-bulk-cat-name') || String(bulkMetaCatId)) }));
+                return;
+            }
+
             var bulkTagBtn = e.target.closest('.mp-cat-bulk-tag-btn');
             if (bulkTagBtn) {
                 e.preventDefault();
@@ -3232,6 +3249,14 @@ import {
             var providerBatchImportBtn = e.target.closest('.mp-provider-batch-import-btn');
             if (providerBatchImportBtn) {
                 startProviderBulkImport();
+                return;
+            }
+
+            var batchMetaBtn = e.target.closest('.mp-batch-meta-btn');
+            if (batchMetaBtn) {
+                var metaFilenames = Object.keys(collectionDragSelected);
+                if (!metaFilenames.length) return;
+                openMetaBulk({ files: metaFilenames }, t('mediaplace_meta_bulk_scope_files', { count: metaFilenames.length }));
                 return;
             }
 

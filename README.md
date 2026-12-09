@@ -19,6 +19,7 @@ Es ist kein extra Uploader-AddOn mehr erforderlich. MediaPlace unterstützt chun
 - Serverseitige Suche über Titel, Dateiname, Originalname und Metadaten
 - Typ- und Tag-Filter, Verwendungs-Filter („Nur benutzte“ / „Nur unbenutzte“), 8 Sortieroptionen
 - Grid, Liste & Media Wall (Masonry), Kachelgröße per Slider
+- Metadaten vieler Dateien auf einmal bearbeiten (nur leere füllen, überschreiben, anhängen, leeren) mit Vorschau und Rückgängig
 - Detail-Panel mit editierbarem Titel, eigenen Metadaten-Feldern, Verwendungsstatus, Datei tauschen/umbenennen/löschen/downloaden
 - Fokuspunkt-Editor direkt im Detail-Panel, sobald das [focuspoint](https://github.com/FriendsOfREDAXO/focuspoint)-Addon installiert ist
 - Eigene Bildbearbeitung im Detail-Panel: Zuschneiden, Drehen, Spiegeln, Ausrichten, Perspektive korrigieren, Helligkeit/Kontrast/Gamma/Sättigung – als neue Datei oder ersetzend mit wiederherstellbarem Original
@@ -167,6 +168,24 @@ Ist ein Storage-Provider-Addon installiert (z. B. [nextcloud](https://github.com
 - **Mehrere Dateien auf einmal importieren**: Der Auswahl-Modus-Button in der Werkzeugleiste (gleicher Button wie für die lokale Mehrfachauswahl) blendet Checkboxen auf den Dateien ein. Eine Fußleiste bietet „Alle auswählen“ (nur Dateien im gerade angezeigten Ordner, nicht rekursiv), die Anzahl der Auswahl sowie „Auswahl importieren“. Nach der Zielkategorie-Wahl läuft der Import in kleinen Chunks mit Fortschrittsbalken; einzelne fehlgeschlagene Dateien brechen die restlichen nicht ab, sondern erscheinen als eigene Fehlerzeile.
 - Der Import kopiert die Datei in den lokalen Medienpool – die entfernte Originaldatei bleibt beim Provider unverändert bestehen (kein Verschieben/Löschen).
 
+### Metadaten für viele Dateien bearbeiten
+
+Dateien im Raster auswählen (Auswahlmodus) und unten **Metadaten bearbeiten** wählen – oder im Dreipunkt-Menü einer Kategorie **Metadaten aller Dateien bearbeiten** (ohne Unterkategorien). Je Metainfo-Feld gibt es eine Aktion:
+
+| Aktion | Wirkung |
+|---|---|
+| unverändert | Feld wird nicht angefasst (Standard) |
+| nur leere füllen | setzt den Wert nur, wo das Feld noch leer ist – z. B. Copyright für alle Bilder ohne Angabe |
+| überschreiben | setzt den Wert bei allen Dateien |
+| anhängen | hängt Text an (Text und Textarea), nicht doppelt bei wiederholten Läufen |
+| leeren | löscht den Wert |
+
+**Vorschau** zeigt vor dem Speichern, wie viele Dateien sich je Feld ändern. Nach dem Anwenden lässt sich der Lauf **rückgängig machen**, auch später über **Letzte Änderungen** (die letzten 20 Läufe). Werte, die seitdem jemand anders geändert hat, bleiben dabei erhalten.
+
+Bearbeitbar sind Metainfo-Felder für Medien vom Typ Text, Textarea, Auswahl (auch Mehrfachauswahl), Radio und Checkbox – auch Felder anderer AddOns, etwa die KI-Kennzeichnung von [image_ki_marker](https://github.com/FriendsOfREDAXO/image_ki_marker). Nicht dabei: Felder mit Optionen aus einer SQL-Abfrage, Medien-/Link-Widgets, Datumsfelder und die mehrsprachigen MediaPlace-Metadaten (`med_json_data`). Gilt ein Feld laut Metainfo nur für bestimmte Kategorien, wird es nur dort gesetzt. Recht: `mediaplace[bulk_operations]`.
+
+> Beim Copyright lohnt ein zweiter Blick: „Nur leere füllen“ mit einem einzigen Rechteinhaber ist nur richtig, wenn er wirklich für alle betroffenen Dateien gilt. Im Zweifel nach Kategorie oder Auswahl eingrenzen.
+
 ### Vorschaubilder im Hintergrund vorwärmen
 
 Ist das `cronjob`-Addon installiert, steht unter **Cronjobs** der Typ „MediaPlace: Vorschaubilder vorwärmen“ zur Verfügung: erzeugt Grid-Thumbnails (Bilder und, falls ffmpeg bzw. pdfout installiert ist, auch Videos und PDFs) im Hintergrund vor, statt sie erst beim ersten Betrachten live zu generieren – schont den Server bei großen, noch nicht durchgewärmten Kategorien. Pro Lauf wird je Typ nur eine begrenzte, einstellbare Anzahl neuer Vorschaubilder erzeugt (bereits gecachte werden übersprungen), neueste Dateien zuerst.
@@ -258,6 +277,7 @@ serverseitig liefert `\FriendsOfRedaxo\Mediaplace\Api\<Klasse>::getUrlParams()` 
 | GET/PATCH | `?rex-api-call=mediaplace_tags` | Tag-Katalog laden, Sammlungen verwalten |
 | GET/PATCH | `?rex-api-call=mediaplace_categories` | Kategorien laden, verschieben |
 | GET | `?rex-api-call=mediaplace_unused&filenames=a,b,c` | Prüft, welche Dateien unbenutzt sind |
+| GET/POST | `?rex-api-call=mediaplace_meta_bulk` | Massenbearbeitung von Metadaten: `action=fields`/`runs` (GET), `preview`/`apply`/`undo` (POST, JSON) |
 | GET/POST | `?rex-api-call=mediaplace_focuspoint` | Fokuspunkt lesen/speichern (nur mit `focuspoint`-Addon) |
 | GET/POST | `?rex-api-call=mediaplace_image_edit&action=info\|save\|restore&file={f}` | Bildbearbeitung (POST mit CSRF-Token) |
 | GET | `?rex-api-call=mediaplace_video_optimize&func=start\|status\|queue` | Video optimieren starten/pollen, Stand in der Warteschlange (`queue=…&file=…`, ab `ffmpeg` 5.2) (nur mit `ffmpeg`-Addon) |

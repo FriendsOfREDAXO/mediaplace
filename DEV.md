@@ -100,7 +100,7 @@ einfacheres, direkteres Muster ersetzt:
 
 `providers.js`, `modals.js`, `lightbox.js`, `focuspoint.js`, `image_editor.js`,
 `optimize.js`, `collections.js`, `categories.js`, `filters.js`, `grid.js`,
-`detail.js`, `upload.js`, `multiselect.js`.
+`detail.js`, `upload.js`, `multiselect.js`, `meta_bulk.js` (Massenbearbeitung von Metadaten).
 
 Bewusst weiterhin in `core.js` (nicht extrahiert, siehe jeweilige
 ctx-Vertrag-Kommentare in den Modulen für die genaue Begründung):
@@ -342,6 +342,7 @@ Serverseitig erzeugte URLs: `\FriendsOfRedaxo\Mediaplace\Api\<Klasse>::getUrlPar
 | `mediaplace_image_optimize` | `ImageOptimize` | "Bild optimieren"-Button |
 | `mediaplace_json_metainfo` | `JsonMetainfo` | Speichert MediaPlace's eigene JSON-Metadaten |
 | `mediaplace_media_list` | `MediaList` | Medienliste: Übergangs-Fallback bei zu alter `api`-Addon-Version, UND immer (unabhängig davon) für die MediaPlace-eigenen Filter Sammlung/„Medien ohne ALT-Text“/Tags (`filter[collection]`/`filter[alt_missing]`/`filter[tags]`), die die generische `api`-Route nicht kennt – siehe `apiFetchOwnMediaList()` in `mediaplace-api.js` |
+| `mediaplace_meta_bulk` | `MetaBulk` | Massenbearbeitung von Metainfo-Feldern (Vorschau, Anwenden in Abschnitten, Rückgängig), gated auf `mediaplace[bulk_operations]`; Logik in `lib/MetaBulk.php`, Protokolle in `data/addons/mediaplace/meta_bulk/` |
 | `mediaplace_metainfo_form` | `MetainfoForm` | Nativer Metainfo-Canvas (`med_*`-Felder) über `MEDIA_FORM_EDIT`/`MEDIA_UPDATED` |
 | `mediaplace_provider` | `Provider` | Dispatcher für `StorageProviderInterface`-Provider (Browsen/Suche/Thumbnail/Einzel- und Massenimport `func=import_batch`, max. `IMPORT_BATCH_MAX=25` Pfade/Request, Chunking siehe `providers.js::runProviderBulkImport()`) |
 | `mediaplace_schema` | `Schema` | Feld-Schema (Präfix `med_` per Default) als JSON |
