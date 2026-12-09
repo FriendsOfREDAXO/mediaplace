@@ -23,6 +23,7 @@ import { renderCollectionsSection, setActiveCollection, getCollectionsForCurrent
 import { hasProviders, renderProvidersSection } from './providers.js';
 import { showConfirmModal, showAlertModal, showPromptModal, showCategoryPickerModal } from './modals.js';
 import { getCurrentTagCatalog } from './filters.js';
+import { metaBulkAvailable } from './meta_bulk.js';
 
 var ctx = null;
 
@@ -309,6 +310,7 @@ export function openCatMenu(id, name, anchorBtn) {
             '<button class="mp-cat-bulk-move-btn" data-bulk-cat="' + id + '" data-bulk-cat-name="' + escAttr(name) + '"><i class="fa-solid fa-arrow-right-arrow-left"></i> ' + t('mediaplace_bulk_move_files') + '</button>' +
             // Tagging/Sammlungen in den Einstellungen abschaltbar (ctx.features)
             (ctx.features.tagging ? '<button class="mp-cat-bulk-tag-btn" data-bulk-cat="' + id + '" data-bulk-cat-name="' + escAttr(name) + '"><i class="fa-solid fa-tag"></i> ' + t('mediaplace_bulk_add_tag') + '</button>' : '') +
+            (metaBulkAvailable() ? '<button class="mp-cat-bulk-meta-btn" data-bulk-cat="' + id + '" data-bulk-cat-name="' + escAttr(name) + '"><i class="fa-solid fa-pen-to-square"></i> ' + t('mediaplace_meta_bulk_category') + '</button>' : '') +
             (ctx.features.collections ? '<button class="mp-cat-bulk-collection-btn" data-bulk-cat="' + id + '" data-bulk-cat-name="' + escAttr(name) + '"><i class="fa-solid fa-bookmark"></i> ' + t('mediaplace_bulk_add_to_collection') + '</button>' : '') +
             '<button class="mp-cat-bulk-delete-btn" data-bulk-cat="' + id + '" data-bulk-cat-name="' + escAttr(name) + '"><i class="fa-solid fa-trash-can"></i> ' + t('mediaplace_bulk_delete_files') + '</button>';
     }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 3.9.0 – 2026-12-09
+
+### Neu
+- **Metadaten für viele Dateien auf einmal bearbeiten:** „Metadaten bearbeiten“ in der Leiste der Mehrfachauswahl und „Metadaten aller Dateien bearbeiten“ im Kategorie-Menü. Je Metainfo-Feld eine Aktion: *nur leere füllen*, *überschreiben*, *anhängen* (Text) oder *leeren* – z. B. Copyright nur dort setzen, wo noch keines vergeben ist. Unterstützt Text, Textarea, Auswahl (auch mehrfach), Radio und Checkbox; Felder anderer AddOns erscheinen automatisch (z. B. die KI-Kennzeichnung von image_ki_marker). Feld-Einschränkungen auf Kategorien werden beachtet.
+- **Vorschau vor dem Speichern:** wie viele Dateien sich je Feld ändern und wie viele unverändert bleiben; Dateien in Kategorien ohne Zugriff werden übersprungen.
+- **Rückgängig machen:** Jeder Lauf speichert die vorherigen Werte. Unter „Letzte Änderungen“ lassen sich die letzten 20 Läufe zurücknehmen; Werte, die seitdem jemand anders geändert hat, bleiben dabei unangetastet.
+- Gespeichert wird in Abschnitten (große Kategorien laufen nicht in Zeitlimits), je Datei mit `MEDIA_UPDATED`, damit Caches und abhängige AddOns aktuell bleiben. Recht: `mediaplace[bulk_operations]` wie bei den übrigen Massenaktionen.
+- Neuer Endpunkt `mediaplace_meta_bulk`; `Api\Schema::loadFields()` liefert das Feld-Schema jetzt auch für PHP.
+
 ## Version 3.8.1 – 2026-12-07
 
 ### Behoben

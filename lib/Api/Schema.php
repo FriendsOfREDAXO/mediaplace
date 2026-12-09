@@ -46,64 +46,7 @@ class Schema extends rex_api_function
         }
 
         try {
-            $sql = \rex_sql::factory();
-
-            // Typen-Map laden
-            $typeRows = $sql->getArray(
-                'SELECT id, label FROM ' . \rex::getTable('metainfo_type') . ' ORDER BY id',
-            );
-            $typeMap = [];
-            foreach ($typeRows as $t) {
-                $typeMap[(int) $t['id']] = (string) $t['label'];
-            }
-
-            // Felder für Prefix laden
-            $fieldRows = $sql->getArray(
-                'SELECT id, name, title, type_id, priority, attributes, `default`, params, restrictions
-                 FROM ' . \rex::getTable('metainfo_field') . '
-                 WHERE name LIKE :prefix
-                 ORDER BY priority, name',
-                [':prefix' => $prefix . '%'],
-            );
-
-            $fields = [];
-            foreach ($fieldRows as $row) {
-                $typeId = (int) $row['type_id'];
-                $typeLabel = $typeMap[$typeId] ?? 'text';
-                $attributes = (string) ($row['attributes'] ?? '');
-                $params = (string) ($row['params'] ?? '');
-                $editorKind = self::resolveEditorKind($typeId, $attributes);
-
-                // Legendenfelder überspringen (nur optischer Trenner, kein Wert)
-                if ($editorKind === 'legend') {
-                    continue;
-                }
-
-                // Titel kann ein i18n-Schlüssel sein (z.B. "translate:pool_file_copyright")
-                $rawTitle = (string) $row['title'];
-                $resolvedLabel = ($rawTitle !== '')
-                    ? \rex_i18n::translate($rawTitle, false)
-                    : (string) $row['name'];
-                // Fallback: wenn Übersetzung nicht gefunden (translate() gibt Key zurück), rawTitle nutzen
-                if ($resolvedLabel === $rawTitle && str_starts_with($rawTitle, 'translate:')) {
-                    $resolvedLabel = substr($rawTitle, 10); // Strip "translate:" prefix
-                }
-
-                $fields[] = [
-                    'name'       => (string) $row['name'],
-                    'label'      => $resolvedLabel,
-                    'type_id'    => $typeId,
-                    'type_label' => $typeLabel,
-                    'editor_kind' => $editorKind,
-                    'multiple'   => self::isMultiple($typeId, $attributes),
-                    'options'    => self::parseOptions($params, $typeId),
-                    'default'    => (string) ($row['default'] ?? ''),
-                    'attributes' => $attributes,
-                    'restrictions' => (string) ($row['restrictions'] ?? ''),
-                    'readonly'   => self::isReadonlyKind($editorKind),
-                ];
-            }
-
+            $fields = self::loadFields($prefix);
             \rex_response::sendJson(['data' => $fields, 'prefix' => $prefix]);
             exit;
         } catch (\rex_sql_exception $e) {
@@ -111,6 +54,76 @@ class Schema extends rex_api_function
             \rex_response::sendJson(['error' => $e->getMessage()]);
             exit;
         }
+    }
+
+    /**
+     * Metainfo-Felder eines Präfixes mit Editor-Typ und Optionen
+     * (auch von MetaBulk für die Massenbearbeitung genutzt).
+     *
+     * @return list<array<string, mixed>>
+     * @throws \rex_sql_exception
+     */
+    public static function loadFields(string $prefix): array
+    {
+        $sql = \rex_sql::factory();
+
+        // Typen-Map laden
+        $typeRows = $sql->getArray(
+            'SELECT id, label FROM ' . \rex::getTable('metainfo_type') . ' ORDER BY id',
+        );
+        $typeMap = [];
+        foreach ($typeRows as $t) {
+            $typeMap[(int) $t['id']] = (string) $t['label'];
+        }
+
+        // Felder für Prefix laden
+        $fieldRows = $sql->getArray(
+            'SELECT id, name, title, type_id, priority, attributes, `default`, params, restrictions
+             FROM ' . \rex::getTable('metainfo_field') . '
+             WHERE name LIKE :prefix
+             ORDER BY priority, name',
+            [':prefix' => $prefix . '%'],
+        );
+
+        $fields = [];
+        foreach ($fieldRows as $row) {
+            $typeId = (int) $row['type_id'];
+            $typeLabel = $typeMap[$typeId] ?? 'text';
+            $attributes = (string) ($row['attributes'] ?? '');
+            $params = (string) ($row['params'] ?? '');
+            $editorKind = self::resolveEditorKind($typeId, $attributes);
+
+            // Legendenfelder überspringen (nur optischer Trenner, kein Wert)
+            if ($editorKind === 'legend') {
+                continue;
+            }
+
+            // Titel kann ein i18n-Schlüssel sein (z.B. "translate:pool_file_copyright")
+            $rawTitle = (string) $row['title'];
+            $resolvedLabel = ($rawTitle !== '')
+                ? \rex_i18n::translate($rawTitle, false)
+                : (string) $row['name'];
+            // Fallback: wenn Übersetzung nicht gefunden (translate() gibt Key zurück), rawTitle nutzen
+            if ($resolvedLabel === $rawTitle && str_starts_with($rawTitle, 'translate:')) {
+                $resolvedLabel = substr($rawTitle, 10); // Strip "translate:" prefix
+            }
+
+            $fields[] = [
+                'name'       => (string) $row['name'],
+                'label'      => $resolvedLabel,
+                'type_id'    => $typeId,
+                'type_label' => $typeLabel,
+                'editor_kind' => $editorKind,
+                'multiple'   => self::isMultiple($typeId, $attributes),
+                'options'    => self::parseOptions($params, $typeId),
+                'default'    => (string) ($row['default'] ?? ''),
+                'attributes' => $attributes,
+                'restrictions' => (string) ($row['restrictions'] ?? ''),
+                'readonly'   => self::isReadonlyKind($editorKind),
+            ];
+        }
+
+        return $fields;
     }
 
     /**
