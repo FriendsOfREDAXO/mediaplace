@@ -23,6 +23,7 @@ import { pollOptimizeVideo, waitQueuedOptimizeVideo } from './optimize.js';
 import { attachOwnFieldButton, attachClassicFieldButton } from './ai_alt.js';
 import { attachTagSuggestButton } from './ai_tags.js';
 import { renderFileTagDots } from './grid.js';
+import { refreshRequiredHint } from './upload_meta.js';
 
 var ctx = null;
 
@@ -320,6 +321,7 @@ export function closeMetainfoCanvas() {
         qsa('.mp-alt-wrap', detailPanel).forEach(updateAltHint);
         updateDetailSaveState();
         refreshAltMissingHint(ctx.getSelectedFile());
+        refreshRequiredHint(detailPanel, ctx.getSelectedFile());
     }
 }
 
@@ -936,6 +938,7 @@ export function saveDetail() {
         .then(function () {
             detailOriginalTitle = currentTitle;
             detailOriginalJson = deepClone(currentJson);
+            refreshRequiredHint(detailPanel, selectedFile);
             detailOriginalSystemTags = deepClone(currentSystemTags);
 
             if (titleChanged) {

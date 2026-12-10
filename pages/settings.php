@@ -320,3 +320,70 @@ if (AltTextFieldInstaller::isAvailable()) {
     <div class="col-sm-4"><?php echo $altFieldSectionHtml; ?></div>
 </div>
 <?php
+
+// Angaben nach dem Hochladen: Matrix Feld × Dateiart (siehe RequiredFields), eigenes Formular,
+// weil rex_config_form keine verschachtelten Werte speichert.
+$requiredCsrf = rex_csrf_token::factory('mediaplace_required_fields');
+$requiredMsg = '';
+if (1 === rex_post('mediaplace_required_save', 'int', 0)) {
+    if (!$requiredCsrf->isValid()) {
+        $requiredMsg = rex_view::error(rex_i18n::msg('csrf_token_invalid'));
+    } else {
+        $posted = rex_post('required_fields', 'array', []);
+        $matrix = [];
+        foreach (\FriendsOfRedaxo\Mediaplace\RequiredFields::fields() as $name => $field) {
+            foreach (\FriendsOfRedaxo\Mediaplace\RequiredFields::GROUPS as $group) {
+                $mode = (string) ($posted[$name][$group] ?? '');
+                if (in_array($mode, \FriendsOfRedaxo\Mediaplace\RequiredFields::MODES, true)) {
+                    $matrix[$name][$group] = $mode;
+                }
+            }
+        }
+        rex_config::set('mediaplace', 'required_fields', $matrix);
+        $requiredMsg = rex_view::success(rex_i18n::msg('mediaplace_settings_required_saved'));
+    }
+}
+$requiredMatrix = \FriendsOfRedaxo\Mediaplace\RequiredFields::matrix();
+ob_start();
+?>
+<p><?= rex_i18n::msg('mediaplace_settings_required_intro') ?></p>
+<form method="post" action="<?= rex_url::currentBackendPage() ?>">
+    <?= $requiredCsrf->getHiddenField() ?>
+    <input type="hidden" name="mediaplace_required_save" value="1">
+    <table class="table table-striped mp-required-matrix">
+        <thead><tr>
+            <th scope="col"><?= rex_i18n::msg('mediaplace_settings_required_field') ?></th>
+            <?php foreach (\FriendsOfRedaxo\Mediaplace\RequiredFields::GROUPS as $group): ?>
+                <th scope="col"><?= rex_i18n::msg('mediaplace_settings_required_' . $group) ?></th>
+            <?php endforeach ?>
+        </tr></thead>
+        <tbody>
+        <?php foreach (\FriendsOfRedaxo\Mediaplace\RequiredFields::fields() as $name => $field): ?>
+            <tr>
+                <th scope="row"><?= rex_escape($field['label']) ?><?= 'title' !== $name ? ' <small class="text-muted">' . rex_escape($name) . '</small>' : '' ?></th>
+                <?php foreach (\FriendsOfRedaxo\Mediaplace\RequiredFields::GROUPS as $group): ?>
+                    <?php $current = $requiredMatrix[$name][$group] ?? ''; ?>
+                    <td>
+                        <select class="form-control" name="required_fields[<?= rex_escape($name) ?>][<?= $group ?>]" aria-label="<?= rex_escape($field['label'] . ' – ' . rex_i18n::rawMsg('mediaplace_settings_required_' . $group)) ?>">
+                            <?php foreach (['' => 'off', 'ask' => 'ask', 'required' => 'required'] as $value => $key): ?>
+                                <option value="<?= $value ?>"<?= $current === $value ? ' selected' : '' ?>><?= rex_i18n::msg('mediaplace_settings_required_' . $key) ?></option>
+                            <?php endforeach ?>
+                        </select>
+                    </td>
+                <?php endforeach ?>
+            </tr>
+        <?php endforeach ?>
+        </tbody>
+    </table>
+    <p class="help-block"><?= rex_i18n::msg('mediaplace_settings_required_types') ?></p>
+    <button type="submit" class="btn btn-save"><?= rex_i18n::msg('mediaplace_settings_required_save') ?></button>
+</form>
+<?php
+$requiredFragment = new rex_fragment();
+$requiredFragment->setVar('class', 'edit', false);
+$requiredFragment->setVar('title', rex_i18n::msg('mediaplace_settings_required_legend'));
+$requiredFragment->setVar('body', $requiredMsg . ob_get_clean(), false);
+?>
+<div class="row">
+    <div class="col-sm-8"><?php echo $requiredFragment->parse('core/page/section.php'); ?></div>
+</div>

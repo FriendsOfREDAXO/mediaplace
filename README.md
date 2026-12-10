@@ -117,6 +117,12 @@ Unter **MediaPlace → Einstellungen → „ALT-Texte nach dem Hochladen“** l�
 
 Die Abfrage gilt für Uploads in MediaPlace. Wer das Browserfenster schließt, umgeht sie; das Bild erscheint dann unter „Medien ohne ALT-Text“.
 
+### Angaben nach dem Hochladen je Dateiart
+
+Unter **MediaPlace → Einstellungen → „Angaben nach dem Hochladen“** legt eine Matrix fest, welche Felder nach dem Upload abgefragt werden – getrennt für **Dokumente, Bilder und Videos**, je Feld „–“, „abfragen“ (überspringbar) oder „Pflicht“. Zur Auswahl stehen der Titel und alle Text-Metainfofelder der Medien (z. B. Beschreibung, Copyright). Der Dialog zeigt nur Felder, die noch leer sind; in der Detailansicht erscheint ein Hinweis, solange eine Pflichtangabe fehlt.
+
+Standard: Titel bei Dokumenten Pflicht (er ist auf der Website meist der Text des Download-Links), bei Videos abfragen; Beschreibung bei Dokumenten abfragen; Copyright bei Bildern und Videos abfragen.
+
 ### Bilder beim Upload verkleinern
 
 Unter **MediaPlace → Einstellungen → Upload** lässt sich „Bilder beim Upload verkleinern“ aktivieren (standardmäßig aus), mit maximaler Breite/Höhe in Pixeln. Zu große Bilder werden im Browser per Canvas herunterskaliert, bevor sie hochgeladen werden – Seitenverhältnis bleibt erhalten, kleinere Bilder werden nie vergrößert, und das Dateiformat bleibt unverändert. GIFs (könnten animiert sein) und SVGs (kein Rasterbild) werden dabei nie angefasst.

@@ -176,6 +176,7 @@ import {
     mediaErrorMessage,
 } from './modules/upload.js';
 import { askAltTexts } from './modules/upload_alt.js';
+import { askMetaFields } from './modules/upload_meta.js';
 import { initAiAlt, openBulkPanel } from './modules/ai_alt.js';
 import { initBadges, refreshBadges } from './modules/badges.js';
 import { initAiTags } from './modules/ai_tags.js';
@@ -4728,9 +4729,10 @@ import {
             handler({
                 files: fileList,
                 catId: currentCat,
-                // optional: Dateinamen der hochgeladenen Dateien -> ALT-Text-Abfrage wie beim eingebauten Upload
+                // optional: Dateinamen der hochgeladenen Dateien -> ALT-Text- und Angaben-Abfrage wie beim eingebauten Upload
                 onDone: function (filenames) {
-                    askAltTexts(Array.isArray(filenames) ? filenames : []).then(function () { loadFiles(currentCat, true); });
+                    var uploaded = Array.isArray(filenames) ? filenames : [];
+                    askAltTexts(uploaded).then(function () { return askMetaFields(uploaded); }).then(function () { loadFiles(currentCat, true); });
                 }
             });
         } catch (err) {

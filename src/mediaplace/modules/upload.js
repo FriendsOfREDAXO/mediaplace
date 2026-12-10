@@ -15,6 +15,7 @@ import { showCategoryPickerModal } from './modals.js';
 import { loadCategories } from './categories.js';
 import { showToast } from './toast.js';
 import { askAltTexts } from './upload_alt.js';
+import { askMetaFields } from './upload_meta.js';
 
 var ctx = null;
 
@@ -372,8 +373,8 @@ function startUpload(files, catId, assignToCollectionName) {
                 setTimeout(function () { ctx.loadFiles(ctx.getCurrentCat(), true); }, 1500);
             };
 
-            // ALT-Texte der gerade hochgeladenen Bilder (optional/Pflicht), erst danach uebernehmen bzw. neu laden
-            var askAlt = function () { askAltTexts(uploadedFilenames).then(finalize); };
+            // ALT-Texte der gerade hochgeladenen Bilder und weitere Angaben je Dateiart (optional/Pflicht), erst danach uebernehmen bzw. neu laden
+            var askAlt = function () { askAltTexts(uploadedFilenames).then(function () { return askMetaFields(uploadedFilenames); }).then(finalize); };
 
             if (assignToCollectionName && uploadedFilenames.length) {
                 var assigns = uploadedFilenames.map(function (fn) {
