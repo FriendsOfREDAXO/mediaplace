@@ -63,6 +63,11 @@ $altTextMissing = (bool) $this->getVar('alt_text_missing');
         <?php $this->subfragment('mediaplace/detail_field_title.php', [
             'title' => $info['title'],
         ]); ?>
+        <?php $requiredMedia = \FriendsOfRedaxo\Mediaplace\RequiredFields::isActive() ? rex_media::get((string) $info['filename']) : null; ?>
+        <?php if (null !== $requiredMedia && [] !== \FriendsOfRedaxo\Mediaplace\RequiredFields::forFile($requiredMedia->getFileName())): ?>
+            <?php $requiredLabels = \FriendsOfRedaxo\Mediaplace\RequiredFields::missingRequiredLabels($requiredMedia); ?>
+            <p class="mp-alt-missing-hint mp-required-missing-hint" data-required-hint<?= [] === $requiredLabels ? ' hidden' : '' ?>><i class="fa-solid fa-triangle-exclamation"></i> <span data-required-hint-text><?= rex_escape(str_replace('{fields}', implode(', ', $requiredLabels), $this->i18n('mediaplace_required_missing'))) ?></span></p>
+        <?php endif ?>
 
         <?php if ($featureMetainfoEditing): ?>
             <button type="button" class="mp-metainfo-native-edit-btn mp-metainfo-canvas-open"

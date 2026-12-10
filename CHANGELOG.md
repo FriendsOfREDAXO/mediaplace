@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 3.10.0 – 2026-12-10
+
+### Neu
+- **Angaben nach dem Hochladen je Dateiart:** Unter *Einstellungen → Angaben nach dem Hochladen* legt eine Matrix fest, welche Felder bei **Dokumenten, Bildern und Videos** abgefragt werden oder Pflicht sind – Titel und alle Text-Metainfofelder (z. B. Beschreibung, Copyright). Nach dem Upload fragt ein Dialog die leeren Felder ab; Pflichtfelder lassen sich nicht überspringen. Der ALT-Text behält seine eigene Abfrage.
+- **Standardwerte:** Titel bei Dokumenten Pflicht (er ist auf der Website meist der Text des Download-Links), bei Videos abfragen; Beschreibung bei Dokumenten abfragen; Copyright bei Bildern und Videos abfragen. Gilt auch nach einem Update, solange die Matrix nicht gespeichert wurde – wer keine Abfrage möchte, stellt alles auf „–“.
+- **Hinweis in der Detailansicht:** „Pflichtangaben fehlen: …“, solange eine Pflichtangabe leer ist; er verschwindet nach dem Speichern.
+- Neuer Endpunkt `mediaplace_meta_upload`; die Abfrage greift auch bei Uploads über eigene Integrationen mit `onDone(filenames)`.
+
 ## Version 3.9.0 – 2026-12-09
 
 ### Neu

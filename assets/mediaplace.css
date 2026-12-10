@@ -7959,6 +7959,10 @@ body.rex-theme-dark #mp-overlay .mp-alt-hint {
 .mp-alt-upload footer { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-top: 1px solid #dfe3e9; }
 .mp-alt-upload-count { flex: 1; font-size: 13px; }
 @media (max-width: 560px) { .mp-alt-upload-list li { grid-template-columns: 1fr; } }
+.mp-meta-upload-icon { display: grid; place-items: center; width: 130px; height: 100px; background: #f1f3f6; color: #6b7685; font-size: 32px; }
+.mp-meta-upload-original { display: block; margin: -4px 0 6px; color: #5b6573; font-size: 12px; overflow-wrap: anywhere; }
+.mp-meta-upload-req { color: #8a5a00; font-size: 12px; }
+.mp-alt-upload-list input[type="text"] { width: 100%; padding: 6px 8px; border: 1px solid #8b95a3; background: #fff; color: inherit; font: inherit; }
 body.rex-theme-dark .mp-alt-upload { background: #202b35; color: #e6ebf0; }
 body.rex-theme-dark .mp-alt-upload-list textarea, body.rex-theme-dark .mp-alt-upload-list img { background: #1b232c; }
 @media (prefers-color-scheme: dark) {
@@ -8061,3 +8065,6 @@ body.rex-theme-dark .mp-alt-upload-list textarea, body.rex-theme-dark .mp-alt-up
 .mp-meta-bulk-done { margin: 0 0 8px; }
 .mp-meta-bulk-spacer { flex: 1; }
 .mp-meta-bulk-runs-action { text-align: right; white-space: nowrap; }
+#mp-overlay .mp-required-missing-hint[hidden] { display: none; }
+.mp-alt-upload-list [data-field] + label { margin-top: 10px; }
+.mp-required-matrix select.form-control { min-width: 120px; }

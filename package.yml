@@ -1,5 +1,5 @@
 package: mediaplace
-version: '3.9.0'
+version: '3.10.0'
 author: FriendsOfREDAXO
 supportpage: https://github.com/FriendsOfREDAXO
 
@@ -73,6 +73,10 @@ default_config:
     enable_metainfo_editing: true
     enable_alt_missing_filter: true
     alt_after_upload: 'off'
+    required_fields:
+        title: { documents: required, videos: ask }
+        med_description: { documents: ask }
+        med_copyright: { images: ask, videos: ask }
     enable_upload_resize: false
     upload_resize_width: 2000
     upload_resize_height: 2000
