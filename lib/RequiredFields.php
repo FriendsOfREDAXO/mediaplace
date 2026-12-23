@@ -4,8 +4,9 @@ namespace FriendsOfRedaxo\Mediaplace;
 
 /**
  * Angaben nach dem Hochladen: welche Felder bei welcher Dateiart abgefragt werden oder Pflicht sind (Einstellung
- * required_fields, eine Matrix Feld × Dateiart). Felder: Titel sowie Text-Metainfofelder der Medien (ohne ALT-Text,
- * der hat seine eigene Abfrage, siehe Api\AltUpload).
+ * required_fields, eine Matrix Feld × Dateiart). Felder: Titel sowie Text-, Textarea- und Datums-Metainfofelder der
+ * Medien (ohne ALT-Text, der hat seine eigene Abfrage, siehe Api\AltUpload). Datumsfelder speichern wie das
+ * Metainfo-Feld „date“ einen Unix-Zeitstempel (Tagesbeginn); abgefragt wird mit <input type="date">.
  *
  * required_fields = { title: { documents: 'required', videos: 'ask' }, med_copyright: { images: 'ask' }, … }
  */
@@ -50,6 +51,16 @@ final class RequiredFields
                 continue;
             }
             $fields[$name] = ['name' => $name, 'label' => $field['label'], 'kind' => $field['kind']];
+        }
+        // Datumsfelder (Metainfo-Typ „date“) – MetaBulk kennt sie nicht, hier genügen Name und Bezeichnung
+        if (\rex_addon::get('metainfo')->isAvailable()) {
+            $columns = array_column(\rex_sql::showColumns(\rex::getTable('media')), 'name');
+            foreach (Api\Schema::loadFields('med_') as $f) {
+                $name = (string) $f['name'];
+                if ('date' === $f['editor_kind'] && empty($f['readonly']) && in_array($name, $columns, true) && !in_array($name, self::EXCLUDED, true)) {
+                    $fields[$name] = ['name' => $name, 'label' => (string) $f['label'], 'kind' => 'date'];
+                }
+            }
         }
 
         return $fields;
@@ -119,7 +130,9 @@ final class RequiredFields
     {
         $out = [];
         foreach (self::forFile($media->getFileName()) as $field => $mode) {
-            if ('' === trim((string) $media->getValue($field))) {
+            $value = trim((string) $media->getValue($field));
+            // Datumsfelder: 0 bzw. leer = nicht gesetzt
+            if ('' === $value || ('0' === $value && 'date' === (self::fields()[$field]['kind'] ?? ''))) {
                 $out[$field] = $mode;
             }
         }
@@ -154,9 +167,13 @@ final class RequiredFields
     public static function write(\rex_media $media, array $values): array
     {
         $allowed = self::forFile($media->getFileName());
+        $fields = self::fields();
         $set = [];
         foreach ($values as $field => $value) {
             $value = trim((string) $value);
+            if (isset($allowed[$field]) && '' !== $value && 'date' === ($fields[$field]['kind'] ?? '')) {
+                $value = self::dateValue($value);
+            }
             if (isset($allowed[$field]) && '' !== $value) {
                 $set[$field] = mb_substr($value, 0, 'title' === $field ? 255 : 65000);
             }
@@ -176,5 +193,15 @@ final class RequiredFields
         \rex_extension::registerPoint(new \rex_extension_point('MEDIA_UPDATED', '', ['filename' => $media->getFileName(), 'id' => $media->getId()]));
 
         return array_keys($set);
+    }
+
+    /** JJJJ-MM-TT (input type="date") → Zeitstempel wie das Metainfo-Feld „date“; ungültig → '' */
+    public static function dateValue(string $value): string
+    {
+        if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m) || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+            return '';
+        }
+
+        return (string) mktime(0, 0, 0, (int) $m[2], (int) $m[3], (int) $m[1]);
     }
 }
