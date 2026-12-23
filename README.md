@@ -119,7 +119,7 @@ Die Abfrage gilt für Uploads in MediaPlace. Wer das Browserfenster schließt, u
 
 ### Angaben nach dem Hochladen je Dateiart
 
-Unter **MediaPlace → Einstellungen → „Angaben nach dem Hochladen“** legt eine Matrix fest, welche Felder nach dem Upload abgefragt werden – getrennt für **Dokumente, Bilder und Videos**, je Feld „–“, „abfragen“ (überspringbar) oder „Pflicht“. Zur Auswahl stehen der Titel und alle Text-Metainfofelder der Medien (z. B. Beschreibung, Copyright). Der Dialog zeigt nur Felder, die noch leer sind; in der Detailansicht erscheint ein Hinweis, solange eine Pflichtangabe fehlt.
+Unter **MediaPlace → Einstellungen → „Angaben nach dem Hochladen“** legt eine Matrix fest, welche Felder nach dem Upload abgefragt werden – getrennt für **Dokumente, Bilder und Videos**, je Feld „–“, „abfragen“ (überspringbar) oder „Pflicht“. Zur Auswahl stehen der Titel sowie alle Text- und Datums-Metainfofelder der Medien (z. B. Beschreibung, Copyright, Veröffentlichungsdatum); Datumsfelder fragt der Dialog mit einem Datumswähler ab. Der Dialog zeigt nur Felder, die noch leer sind; in der Detailansicht erscheint ein Hinweis, solange eine Pflichtangabe fehlt.
 
 Standard: Titel bei Dokumenten Pflicht (er ist auf der Website meist der Text des Download-Links), bei Videos abfragen; Beschreibung bei Dokumenten abfragen; Copyright bei Bildern und Videos abfragen.
 

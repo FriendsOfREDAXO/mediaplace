@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 3.11.0 – 2026-12-23
+
+### Neu
+- **Datumsfelder in „Angaben nach dem Hochladen“:** Die Matrix bietet jetzt auch Metainfo-Felder vom Typ „Datum“ an (z. B. ein Veröffentlichungsdatum bei Dokumenten). Der Dialog nach dem Upload zeigt dafür einen Datumswähler; gespeichert wird wie im Metainfo-Feld selbst (Zeitstempel, Tagesbeginn). Ein leeres oder ungültiges Datum bleibt ungesetzt.
+
+### Rückwärtskompatibel
+Ja. Bestehende Einstellungen bleiben unverändert; Datumsfelder werden nur abgefragt, wenn sie in der Matrix eingeschaltet werden.
+
 ## Version 3.10.0 – 2026-12-10
 
 ### Neu

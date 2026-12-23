@@ -68,7 +68,9 @@ function showDialog(data) {
                         var id = 'mp-meta-up-' + i + '-' + f.name;
                         var attrs = ' id="' + id + '" data-field="' + escAttr(f.name) + '"' + (f.required ? ' data-required aria-required="true"' : '');
                         return '<label for="' + id + '">' + escAttr(f.label) + (f.required ? ' <span class="mp-meta-upload-req">(' + t('mediaplace_meta_upload_required') + ')</span>' : '') + '</label>' +
-                            (f.kind === 'textarea' ? '<textarea rows="2"' + attrs + '></textarea>' : '<input type="text" maxlength="255" autocomplete="off"' + attrs + '>');
+                            (f.kind === 'textarea' ? '<textarea rows="2"' + attrs + '></textarea>'
+                                : f.kind === 'date' ? '<input type="date"' + attrs + '>'
+                                : '<input type="text" maxlength="255" autocomplete="off"' + attrs + '>');
                     }).join('') +
                     '</div></li>';
             }).join('') + '</ul>' +
